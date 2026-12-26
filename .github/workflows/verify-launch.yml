@@ -1,0 +1,108 @@
+name: Verify Android launch
+
+on:
+  push:
+    branches:
+      - arena/36bb73f5-android
+  workflow_dispatch:
+    inputs:
+      physical:
+        description: 'Also run on a self-hosted runner labeled ilham-tecno-kd7'
+        type: boolean
+        default: false
+      device_serial:
+        description: 'Optional ADB serial for the physical device'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compile and run tabular calendar reference checks
+        run: |
+          kotlinc app/src/main/java/dz/oran/ilham/feature/home/TabularIslamicCalendar.kt tools/TabularCalendarChecks.kt -include-runtime -d "$RUNNER_TEMP/tabular-calendar.jar"
+          java -jar "$RUNNER_TEMP/tabular-calendar.jar"
+
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools emulator
+      - name: Download the exact Build Android APK for this head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/download-build-apk.sh "$RUNNER_TEMP/ilham-apk"
+      - name: Start Android 17 emulator
+        run: bash tools/start-android17-emulator.sh "$RUNNER_TEMP/ilham-evidence"
+      - name: Install APK and verify the home screen
+        run: bash tools/verify-launch.sh emulator-5554 "$RUNNER_TEMP/ilham-apk/app-debug.apk" "$RUNNER_TEMP/ilham-evidence" 37
+      - name: Upload emulator evidence and logcat
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android17-launch-evidence
+          path: |
+            ${{ runner.temp }}/ilham-apk/build-run.txt
+            ${{ runner.temp }}/ilham-apk/apk-size.txt
+            ${{ runner.temp }}/ilham-apk/apk-sha256.txt
+            ${{ runner.temp }}/ilham-evidence/
+          if-no-files-found: warn
+
+  physical:
+    if: github.event_name == 'workflow_dispatch' && inputs.physical
+    runs-on: [self-hosted, ilham-tecno-kd7]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Download the exact Build Android APK for this head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/download-build-apk.sh "$RUNNER_TEMP/ilham-apk"
+      - name: Install APK and verify the TECNO KD7 home screen
+        env:
+          DEVICE_SERIAL: ${{ inputs.device_serial }}
+        run: |
+          serial="$DEVICE_SERIAL"
+          if [[ -z "$serial" ]]; then
+            serial=$(adb devices | awk '$2 == "device" { print $1; exit }')
+          fi
+          if [[ -z "$serial" ]]; then
+            printf 'No authorized ADB device is connected.\n' >&2
+            exit 1
+          fi
+          bash tools/verify-launch.sh "$serial" "$RUNNER_TEMP/ilham-apk/app-debug.apk" "$RUNNER_TEMP/ilham-evidence" 29
+          model=$(adb -s "$serial" shell getprop ro.product.model | tr -d '\r')
+          manufacturer=$(adb -s "$serial" shell getprop ro.product.manufacturer | tr -d '\r')
+          if [[ "$model" != *KD7* || "${manufacturer,,}" != *tecno* ]]; then
+            printf 'Expected TECNO KD7, got %s %s\n' "$manufacturer" "$model" >&2
+            exit 1
+          fi
+      - name: Upload TECNO KD7 evidence and logcat
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tecno-kd7-launch-evidence
+          path: |
+            ${{ runner.temp }}/ilham-apk/build-run.txt
+            ${{ runner.temp }}/ilham-apk/apk-size.txt
+            ${{ runner.temp }}/ilham-apk/apk-sha256.txt
+            ${{ runner.temp }}/ilham-evidence/
+          if-no-files-found: warn

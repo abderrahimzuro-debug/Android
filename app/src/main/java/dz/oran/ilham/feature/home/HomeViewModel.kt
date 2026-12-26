@@ -44,12 +44,10 @@ class HomeViewModel(
         }
         viewModelScope.launch { settingsRepository.settings.collect { runCatching { scheduler.scheduleNext() } } }
         viewModelScope.launch {
-            try {
+            runCatching {
                 if (location.hasPermission()) location.current()?.let { settingsRepository.setLocation(it.latitude, it.longitude) }
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: Exception) {
-                // Keep the saved or default coordinates when automatic location is unavailable.
+            }.onFailure { error ->
+                if (error is CancellationException) throw error
             }
         }
         search("")

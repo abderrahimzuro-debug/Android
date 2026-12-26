@@ -37,7 +37,6 @@ import dz.oran.ilham.core.ui.SectionHeader
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.chrono.HijrahChronology
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -88,9 +87,7 @@ fun HomeScreen(viewModel: HomeViewModel, navigate: (String) -> Unit) {
         }.getOrElse { date.toString() }
     }
     val hijri = remember(date, locale) {
-        runCatching {
-            DateTimeFormatter.ofPattern("d MMMM yyyy", locale).withChronology(HijrahChronology.INSTANCE).format(date)
-        }.getOrNull()
+        runCatching { TabularIslamicCalendar.format(date, locale) }.getOrNull()
     }
     LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement=Arrangement.spacedBy(12.dp)) {
         item { SectionHeader(stringResource(R.string.prayer_times)) }
