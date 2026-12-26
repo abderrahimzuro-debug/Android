@@ -9,6 +9,7 @@ import dz.oran.ilham.core.prayer.PrayerRepository
 import dz.oran.ilham.core.prayer.PrayerScheduler
 import dz.oran.ilham.core.settings.SettingsRepository
 import dz.oran.ilham.core.settings.SettingsState
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,7 +44,13 @@ class HomeViewModel(
         }
         viewModelScope.launch { settingsRepository.settings.collect { runCatching { scheduler.scheduleNext() } } }
         viewModelScope.launch {
-            if (location.hasPermission()) location.current()?.let { settingsRepository.setLocation(it.latitude, it.longitude) }
+            try {
+                if (location.hasPermission()) location.current()?.let { settingsRepository.setLocation(it.latitude, it.longitude) }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Keep the saved or default coordinates when automatic location is unavailable.
+            }
         }
         search("")
     }

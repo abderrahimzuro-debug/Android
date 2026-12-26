@@ -35,6 +35,7 @@ import dz.oran.ilham.core.ui.AppIconKind
 import dz.oran.ilham.core.ui.SearchField
 import dz.oran.ilham.core.ui.SectionHeader
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.chrono.HijrahChronology
 import java.time.format.DateTimeFormatter
@@ -47,6 +48,12 @@ fun prayerName(kind: PrayerKind): Int = when (kind) {
     PrayerKind.ASR -> R.string.asr
     PrayerKind.MAGHRIB -> R.string.maghrib
     PrayerKind.ISHA -> R.string.isha
+}
+
+private fun formatPrayerTime(timeMillis: Long, formatter: DateTimeFormatter?): String {
+    val minutes = Math.floorMod(timeMillis, 86_400_000L) / 60_000L
+    val fallback = "${(minutes / 60).toString().padStart(2, '0')}:${(minutes % 60).toString().padStart(2, '0')}"
+    return runCatching { formatter?.format(Instant.ofEpochMilli(timeMillis)) ?: fallback }.getOrElse { fallback }
 }
 
 private fun icon(id: String): AppIconKind = when (id) {
@@ -65,16 +72,34 @@ fun HomeScreen(viewModel: HomeViewModel, navigate: (String) -> Unit) {
     val results by viewModel.results.collectAsState()
     val now by viewModel.now.collectAsState()
     val error by viewModel.error.collectAsState()
-    val date = remember(now) { Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate() }
+    val date = remember(now) {
+        runCatching { Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate() }
+            .getOrElse { LocalDate.ofEpochDay(Math.floorDiv(now, 86_400_000L)) }
+    }
     val prayer = remember(settings, date) { runCatching { viewModel.prayer.day(settings, date) }.getOrNull() }
     val next = remember(settings, now) { runCatching { viewModel.prayer.next(settings, now) }.getOrNull() }
-    val locale = remember(settings.language) { Locale.forLanguageTag(settings.language) }
-    val formatter = remember(locale) { DateTimeFormatter.ofPattern("HH:mm", locale).withZone(ZoneId.systemDefault()) }
-    val gregorian = remember(locale) { DateTimeFormatter.ofPattern(if (settings.language == "en") "EEEE, d MMMM yyyy" else "EEEE، d MMMM yyyy", locale) }
-    val hijri = remember(locale) { DateTimeFormatter.ofPattern("d MMMM yyyy", locale).withChronology(HijrahChronology.INSTANCE) }
+    val locale = remember(settings.language) { runCatching { Locale.forLanguageTag(settings.language) }.getOrDefault(Locale.US) }
+    val formatter = remember(locale) {
+        runCatching { DateTimeFormatter.ofPattern("HH:mm", locale).withZone(ZoneId.systemDefault()) }.getOrNull()
+    }
+    val gregorian = remember(date, locale, settings.language) {
+        runCatching {
+            DateTimeFormatter.ofPattern(if (settings.language == "en") "EEEE, d MMMM yyyy" else "EEEE، d MMMM yyyy", locale).format(date)
+        }.getOrElse { date.toString() }
+    }
+    val hijri = remember(date, locale) {
+        runCatching {
+            DateTimeFormatter.ofPattern("d MMMM yyyy", locale).withChronology(HijrahChronology.INSTANCE).format(date)
+        }.getOrNull()
+    }
     LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement=Arrangement.spacedBy(12.dp)) {
         item { SectionHeader(stringResource(R.string.prayer_times)) }
-        item { Column(verticalArrangement=Arrangement.spacedBy(4.dp)) { Text(date.format(gregorian), style=MaterialTheme.typography.bodyLarge); Text(hijri.format(date), style=MaterialTheme.typography.bodyMedium) } }
+        item {
+            Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                Text(gregorian, style=MaterialTheme.typography.bodyLarge)
+                if (hijri != null) Text(hijri, style=MaterialTheme.typography.bodyMedium)
+            }
+        }
         item {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -93,7 +118,7 @@ fun HomeScreen(viewModel: HomeViewModel, navigate: (String) -> Unit) {
                 val color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                 Row(Modifier.fillMaxWidth().padding(horizontal=8.dp), horizontalArrangement=Arrangement.SpaceBetween) {
                     Text(stringResource(prayerName(event.kind)), style=MaterialTheme.typography.bodyLarge, color=color, fontWeight=if (highlighted) FontWeight.Bold else FontWeight.Normal)
-                    Text(formatter.format(Instant.ofEpochMilli(event.timeMillis)), style=MaterialTheme.typography.bodyLarge, color=color, fontWeight=if (highlighted) FontWeight.Bold else FontWeight.Normal)
+                    Text(formatPrayerTime(event.timeMillis, formatter), style=MaterialTheme.typography.bodyLarge, color=color, fontWeight=if (highlighted) FontWeight.Bold else FontWeight.Normal)
                 }
             }
         }

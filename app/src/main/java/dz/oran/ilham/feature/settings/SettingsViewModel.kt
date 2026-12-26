@@ -6,6 +6,7 @@ import dz.oran.ilham.core.location.LocationRepository
 import dz.oran.ilham.core.prayer.PrayerScheduler
 import dz.oran.ilham.core.settings.SettingsRepository
 import dz.oran.ilham.core.settings.SettingsState
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,10 +34,22 @@ class SettingsViewModel(
     fun locationDenied() { _locationStatus.value = 0 }
 
     fun locate() { viewModelScope.launch {
-        val result = location.current()
-        if (result == null) { _locationStatus.value = 0; return@launch }
-        repository.setLocation(result.latitude, result.longitude)
-        runCatching { scheduler.scheduleNext() }
-        _locationStatus.value = 1
+        try {
+            val result = location.current()
+            if (result == null) { _locationStatus.value = 0; return@launch }
+            repository.setLocation(result.latitude, result.longitude)
+            try {
+                scheduler.scheduleNext()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // The location is still saved if alarm scheduling is unavailable.
+            }
+            _locationStatus.value = 1
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            _locationStatus.value = 0
+        }
     } }
 }
