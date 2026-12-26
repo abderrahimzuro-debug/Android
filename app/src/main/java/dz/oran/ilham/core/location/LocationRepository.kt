@@ -4,8 +4,12 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
+import android.location.LocationListener
 import android.location.LocationManager
+import android.os.Build
+import android.os.Bundle
 import android.os.CancellationSignal
+import android.os.Looper
 import java.util.concurrent.Executor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -37,16 +41,39 @@ class LocationRepository(private val context: Context) {
 
     private suspend fun requestCurrent(service: LocationManager, provider: String): Location? =
         suspendCancellableCoroutine { continuation ->
-            val signal = CancellationSignal()
-            continuation.invokeOnCancellation { signal.cancel() }
-            try {
-                service.getCurrentLocation(provider, signal, Executor { it.run() }) { location ->
-                    if (continuation.isActive) continuation.resume(location)
+            if (Build.VERSION.SDK_INT >= 30) {
+                val signal = CancellationSignal()
+                continuation.invokeOnCancellation { signal.cancel() }
+                try {
+                    service.getCurrentLocation(provider, signal, Executor { it.run() }) { location ->
+                        if (continuation.isActive) continuation.resume(location)
+                    }
+                } catch (_: SecurityException) {
+                    if (continuation.isActive) continuation.resume(null)
+                } catch (_: IllegalArgumentException) {
+                    if (continuation.isActive) continuation.resume(null)
                 }
-            } catch (_: SecurityException) {
-                if (continuation.isActive) continuation.resume(null)
-            } catch (_: IllegalArgumentException) {
-                if (continuation.isActive) continuation.resume(null)
+            } else {
+                val listener = object : LocationListener {
+                    override fun onLocationChanged(location: Location) {
+                        service.removeUpdates(this)
+                        if (continuation.isActive) continuation.resume(location)
+                    }
+                    override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
+                    override fun onProviderEnabled(provider: String) = Unit
+                    override fun onProviderDisabled(provider: String) {
+                        service.removeUpdates(this)
+                        if (continuation.isActive) continuation.resume(null)
+                    }
+                }
+                continuation.invokeOnCancellation { service.removeUpdates(listener) }
+                try {
+                    service.requestLocationUpdates(provider, 0L, 0f, listener, Looper.getMainLooper())
+                } catch (_: SecurityException) {
+                    if (continuation.isActive) continuation.resume(null)
+                } catch (_: IllegalArgumentException) {
+                    if (continuation.isActive) continuation.resume(null)
+                }
             }
         }
 }
