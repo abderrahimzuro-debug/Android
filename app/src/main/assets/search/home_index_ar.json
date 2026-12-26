@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "note": "فهرس بحث عناوين شاشة البداية فقط — لا يحتوي أي نص قرآني أو حديثي. حقول destination يجب مطابقتها مع شاشات التطبيق كما هي.",
+  "items": [
+    {
+      "id": "prayer_times",
+      "title_ar": "مواقيت الصلاة",
+      "title_en": "Prayer Times",
+      "subtitle_ar": "الصلاة القادمة والعد التنازلي",
+      "keywords_ar": [
+        "صلاة",
+        "مواقيت",
+        "الفجر",
+        "الظهر",
+        "العصر",
+        "المغرب",
+        "العشاء",
+        "الشروق",
+        "قادمة"
+      ],
+      "keywords_en": [
+        "prayer",
+        "times",
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "adhan_alert",
+      "title_ar": "الأذان الصوتي",
+      "title_en": "Adhan Alert",
+      "subtitle_ar": "تشغيل الأذان عند كل وقت صلاة",
+      "keywords_ar": [
+        "أذان",
+        "اذان",
+        "تنبيه",
+        "صوت",
+        "منبه",
+        "جرس"
+      ],
+      "keywords_en": [
+        "adhan",
+        "alert",
+        "sound",
+        "alarm"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "qibla",
+      "title_ar": "اتجاه القبلة",
+      "title_en": "Qibla Direction",
+      "subtitle_ar": "بوصلة القبلة والمسافة إلى الكعبة",
+      "keywords_ar": [
+        "قبلة",
+        "قبله",
+        "بوصلة",
+        "كعبة",
+        "اتجاه",
+        "شمال"
+      ],
+      "keywords_en": [
+        "qibla",
+        "compass",
+        "kaaba",
+        "direction"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "quran_surahs",
+      "title_ar": "المصحف — قائمة السور",
+      "title_en": "Mushaf — Surah List",
+      "subtitle_ar": "114 سورة بروايتي حفص وورش",
+      "keywords_ar": [
+        "مصحف",
+        "سور",
+        "سورة",
+        "قرآن",
+        "قران",
+        "رواية",
+        "حفص",
+        "ورش"
+      ],
+      "keywords_en": [
+        "quran",
+        "surah",
+        "mushaf",
+        "hafs",
+        "warsh"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "recitation_download",
+      "title_ar": "تنزيل تلاوة القرآن",
+      "title_en": "Download Recitation",
+      "subtitle_ar": "تنزيل تلاوة سورة كاملة أو التلاوة كلها للتشغيل دون نت",
+      "keywords_ar": [
+        "تلاوة",
+        "تلاوه",
+        "صوت",
+        "تنزيل",
+        "تحميل",
+        "استماع",
+        "قارئ"
+      ],
+      "keywords_en": [
+        "recitation",
+        "audio",
+        "download",
+        "listen"
+      ],
+      "availablePhase": 2
+    },
+    {
+      "id": "hadith_collections",
+      "title_ar": "الأحاديث الصحيحة",
+      "title_en": "Authentic Hadith",
+      "subtitle_ar": "صحيح البخاري وصحيح مسلم",
+      "keywords_ar": [
+        "حديث",
+        "احاديث",
+        "بخاري",
+        "مسلم",
+        "صحيح",
+        "سنة",
+        "كتب"
+      ],
+      "keywords_en": [
+        "hadith",
+        "bukhari",
+        "muslim",
+        "sahih"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "azkar_morning",
+      "title_ar": "أذكار الصباح",
+      "title_en": "Morning Adhkar",
+      "subtitle_ar": "أذكار الصباح مع العداد",
+      "keywords_ar": [
+        "أذكار",
+        "اذكار",
+        "صباح",
+        "ذكر",
+        "تسبيح"
+      ],
+      "keywords_en": [
+        "morning",
+        "adhkar",
+        "remembrance"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "azkar_evening",
+      "title_ar": "أذكار المساء",
+      "title_en": "Evening Adhkar",
+      "subtitle_ar": "أذكار المساء مع العداد",
+      "keywords_ar": [
+        "أذكار",
+        "اذكار",
+        "مساء",
+        "ذكر",
+        "تسبيح"
+      ],
+      "keywords_en": [
+        "evening",
+        "adhkar",
+        "remembrance"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "daily_challenge",
+      "title_ar": "تحدي اليوم",
+      "title_en": "Daily Challenge",
+      "subtitle_ar": "تحدٍّ سياقي بحسب التاريخ الهجري والميلادي",
+      "keywords_ar": [
+        "تحدي",
+        "تحدي اليوم",
+        "بوت",
+        "رمضان",
+        "عيد",
+        "عادة"
+      ],
+      "keywords_en": [
+        "challenge",
+        "daily",
+        "bot"
+      ],
+      "availablePhase": 3
+    },
+    {
+      "id": "settings_language",
+      "title_ar": "لغة الواجهة",
+      "title_en": "Interface Language",
+      "subtitle_ar": "العربية أو الإنجليزية — للإعدادات والواجهة فقط",
+      "keywords_ar": [
+        "لغة",
+        "لغات",
+        "عربي",
+        "عربية",
+        "إنجليزي",
+        "انجليزي",
+        "ترجمة"
+      ],
+      "keywords_en": [
+        "language",
+        "arabic",
+        "english"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "settings_prayer_method",
+      "title_ar": "طريقة حساب المواقيت والمذهب",
+      "title_en": "Prayer Calculation Method",
+      "subtitle_ar": "اختيار طريقة الحساب والمذهب الفقهي",
+      "keywords_ar": [
+        "حساب",
+        "طريقة",
+        "مذهب",
+        "مالكي",
+        "شافعي",
+        "حنفي",
+        "رابطة"
+      ],
+      "keywords_en": [
+        "calculation",
+        "method",
+        "madhab"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "settings_location",
+      "title_ar": "الموقع الجغرافي",
+      "title_en": "Location",
+      "subtitle_ar": "تحديد موقعي لحساب المواقيت والقبلة بدقة",
+      "keywords_ar": [
+        "موقع",
+        "gps",
+        "مدينة",
+        "إحداثيات",
+        "احداثيات"
+      ],
+      "keywords_en": [
+        "location",
+        "gps",
+        "coordinates",
+        "city"
+      ],
+      "availablePhase": 1
+    },
+    {
+      "id": "settings_riwaya",
+      "title_ar": "رواية القرآن",
+      "title_en": "Quran Riwayah",
+      "subtitle_ar": "حفص عن عاصم أو ورش عن نافع",
+      "keywords_ar": [
+        "رواية",
+        "حفص",
+        "ورش",
+        "نافع",
+        "عاصم"
+      ],
+      "keywords_en": [
+        "riwayah",
+        "hafs",
+        "warsh"
+      ],
+      "availablePhase": 1
+    }
+  ]
+}

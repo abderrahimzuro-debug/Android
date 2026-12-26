@@ -110,24 +110,51 @@ Suggested defaults (user-selectable in Settings):
 calculation method **Muslim World League**, madhab **Standard**
 (the Shafi'i/Maliki/Hanbali Asr rule — Algeria follows the Maliki school).
 
-## 7. Qur'an recitation audio — NOT embedded (Phase 2 decision)
+## 7. Qur'an recitation audio — NOT embedded; explicit downloads (owner decision, Dec 2026)
 
-Embedding per-ayah MP3s for a reciter would add hundreds of MB to the APK, so
-recitation audio is **streamed and cached on demand** instead (this is the
-"customise offline" split: Qur'an/hadith/adhkar/prayer calculations are 100%
-offline embedded; audio downloads per-ayah/per-surah only when the user plays it,
-then stays cached).
+Embedding recitation would exceed the app-size budget (hard cap **250 MB for the
+installed APK/AAB**; current assets are ~29 MB total, so the APK itself should end
+far below the cap). The adopted model is **explicit download — never silent
+stream-to-cache**:
+
+- **Per-surah download:** a "download this surah's recitation" button fetches the
+  complete surah audio file; playback is enabled only after the file is complete
+  and verified (size/checksum). Playing a partial file is forbidden — this solves
+  the "user stopped halfway, is the rest saved?" problem structurally.
+- **Download all:** all 114 surahs queue sequentially with per-surah + overall
+  progress, pause/resume/cancel, and a clear storage-size warning + confirmation
+  before starting (a full-Qur'an recitation is on the order of gigabytes depending
+  on reciter/bitrate — compute the exact estimate from the chosen source in Phase 2).
+- Per-surah state is persisted: not downloaded / downloading (%) / paused-partial /
+  complete-and-playable-offline / corrupted (re-download). Partial files resume via
+  HTTP Range when the server supports it, otherwise restart — but never play.
+- Files live in app-managed storage, listed in-app with used space and per-surah /
+  download-all deletion. The 250 MB cap applies to the APK only, never to these
+  user downloads (show their size separately in Settings/UI).
 
 Phase 2 (not Phase 1): centralise one `AudioConfig` with the AlQuran Cloud CDN
-pattern — per-ayah:
-`https://cdn.islamic.network/quran/audio/128/ar.alafasy/{globalAyahNumber}.mp3`
-(1–6236), per-surah:
-`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/{surahNumber}.mp3`
-— and **verify this pattern against the provider's current docs when
-implementing**, since it lives in exactly one constant. Playback via Media3/ExoPlayer
-with HTTP cache. Note: Warsh audio is scarcer than Hafs; the per-ayah CDN above is Hafs.
+pattern — per-surah:
+`https://cdn.islamic.network/quran/audio-surah/{bitrate}/ar.alafasy/{surahNumber}.mp3`
+— and **verify this pattern, available bitrates and file sizes against the
+provider's current docs when implementing**, since it lives in exactly one constant.
+Playback of completed files via Media3/ExoPlayer from local files only. Note: Warsh
+audio is scarcer than Hafs; the per-surah CDN above is Hafs — Warsh recitation
+downloads need their own verified source in Phase 2 if offered.
 
-## 8. Assets summary (verified 2025-12-25)
+## 8. Home quick-search index + challenge rules (added Dec 2026)
+
+| Path | Content |
+|---|---|
+| `search/home_index_ar.json` | Titles/sections index for the **home-screen quick search only** (13 destinations with Arabic/English titles + keywords). Contains **no** Qur'an or hadith text. The `id` is the stable destination key the programmer maps to routes. |
+| `challenges/rules_ar.json` | Challenge-bot rule set (22 context rules, deterministic engine — **not** a generative model). Every hadith reference was validated to exist, with matching grade, in the embedded Bukhari/Muslim files. Full spec: `docs/CHALLENGE_BOT_SPEC.md`. |
+
+Search architecture (binding): three separate **local** searches — home (titles above),
+Mushaf (ayah text), Hadith (book title + Arabic text + reference). Voice input is an
+optional input method (Android SpeechRecognizer, Arabic) feeding the same text
+fields; it may depend on the device recognition service/network, must fail gracefully,
+and the app never stores audio. See `docs/PROGRAMMER_ADDENDUM_02.md`.
+
+## 9. Assets summary (verified 2025-12-25; extended Dec 2026)
 
 ```
 app/src/main/assets/

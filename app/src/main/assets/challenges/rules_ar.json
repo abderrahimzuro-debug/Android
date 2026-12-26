@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "note": "قواعد بوت التحديات السياقية. كل مرجع حديثي أدناه موجود فعلياً في assets/hadith — تحقق من ذلك آلياً قبل أي تعديل.",
+  "hardGuards": [
+    "لا اقتراح صيام في 1 شوال أو 10-13 ذي الحجة مهما كانت القاعدة",
+    "لا قواعد صيام عند إطفاء fastingSuggestionsEnabled",
+    "لا تحدٍّ رئيسي ثانٍ في اليوم نفسه"
+  ],
+  "rules": [
+    {
+      "id": "ramadan_memorize_intentions",
+      "priority": 88,
+      "category": "memorization",
+      "cooldownDays": 7,
+      "when": { "hijriMonths": [9], "hijriDayMax": 20 },
+      "title": "ثبّت حديث النية",
+      "bodyTemplates": [
+        "في رمضان، كرّر هذا الحديث بصوت هادئ عشر مرات واجعله نية يومك: «إنَّما الأعمال بالنيَّات».",
+        "تحدي اليوم: احفظ صدر حديث النية وردّده ثلاث مرات بتدبّر قبل أن تفتح المصحف."
+      ],
+      "action": { "type": "open_hadith" },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/001_revelation.json", "id": 1, "grade": "Sahih al-Bukhari 1" }
+    },
+    {
+      "id": "ramadan_daily_portion",
+      "priority": 80,
+      "category": "quran",
+      "cooldownDays": 1,
+      "when": { "hijriMonths": [9] },
+      "title": "ورد رمضان اليومي",
+      "bodyTemplates": [
+        "خصّص اليوم جزءاً معلوماً من القرآن ولو صفحتين بتدبّر، وعلّم موضع توقفك ليكمل غداً.",
+        "رمضان شهر القرآن: اقرأ اليوم وردك المعتاد كاملاً، ثم راجع صفحة واحدة من حفظك السابق."
+      ],
+      "action": { "type": "open_quran_next" }
+    },
+    {
+      "id": "ramadan_last_nights_odd",
+      "priority": 100,
+      "category": "night_prayer",
+      "cooldownDays": 1,
+      "when": { "hijriMonths": [9], "hijriDayMin": 21, "hijriDayParity": "odd" },
+      "title": "تحرَّ ليلة القدر الليلة",
+      "bodyTemplates": [
+        "هذه ليلة وترية من العشر الأواخر: صلِّ ركعتين أو أكثر وادعُ الله بما تحب، فقد تكون ليلة القدر.",
+        "التمس ليلة القدر الليلة: أطِل السجود قليلاً، واختم ركعاتك بدعاء جامع."
+      ],
+      "action": { "type": "open_hadith" },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/032_virtues_of_the_night_of_qadr.json", "id": 4, "grade": "Sahih al-Bukhari 2017" }
+    },
+    {
+      "id": "ramadan_last_nights_even",
+      "priority": 96,
+      "category": "night_prayer",
+      "cooldownDays": 1,
+      "when": { "hijriMonths": [9], "hijriDayMin": 21, "hijriDayParity": "even" },
+      "title": "قيام ليلة من العشر الأواخر",
+      "bodyTemplates": [
+        "ما زلنا في العشر الأواخر من رمضان: قم الليلة ولو بركعتين خفيفتين وادعُ الله فيهما.",
+        "اجعل لليلة نصيباً من القيام والذكر، فالليالي المتبقية من رمضان قليلة."
+      ],
+      "action": { "type": "open_hadith" },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/032_virtues_of_the_night_of_qadr.json", "id": 4, "grade": "Sahih al-Bukhari 2017" }
+    },
+    {
+      "id": "eid_fitr_istighfar",
+      "priority": 95,
+      "category": "repentance",
+      "cooldownDays": 30,
+      "when": { "hijriMonths": [10], "hijriDays": [1] },
+      "title": "استغفار يوم العيد",
+      "bodyTemplates": [
+        "يوم عيد الفطر: استغفر الله سبعين مرة وتب إليه، وابدأ عامك القادم بقلب نقي.",
+        "في يوم العيد، ختم يومك بسبعين «أستغفر الله وأتوب إليه»."
+      ],
+      "action": { "type": "counter", "target": 70 },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/080_invocations.json", "id": 4, "grade": "Sahih al-Bukhari 6307" }
+    },
+    {
+      "id": "eid_fitr_make_happy",
+      "priority": 94,
+      "category": "kindness",
+      "cooldownDays": 30,
+      "when": { "hijriMonths": [10], "hijriDays": [1] },
+      "title": "أسعد خمسة أشخاص",
+      "bodyTemplates": [
+        "تحدي العيد: أسعد خمسة أشخاص اليوم — بهدية صغيرة، أو رسالة طيبة، أو قضاء حاجة — فكل معروف صدقة.",
+        "اجعل فرحة العيد تصل إلى خمسة أشخاص على الأقل: ابدأ بأقرب الناس إليك."
+      ],
+      "action": { "type": "counter", "target": 5 },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/078_good_manners_and_form_al-adab.json", "id": 52, "grade": "Sahih al-Bukhari 6021" }
+    },
+    {
+      "id": "eid_adha_istighfar",
+      "priority": 95,
+      "category": "repentance",
+      "cooldownDays": 30,
+      "when": { "hijriMonths": [12], "hijriDays": [10] },
+      "title": "استغفار يوم النحر",
+      "bodyTemplates": [
+        "في يوم عيد الأضحى: استغفر الله سبعين مرة وتب إليه، واذكر الله في أيامك هذه ذكراً كثيراً.",
+        "ختم يوم العيد بسبعين «أستغفر الله وأتوب إليه»."
+      ],
+      "action": { "type": "counter", "target": 70 },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/080_invocations.json", "id": 4, "grade": "Sahih al-Bukhari 6307" }
+    },
+    {
+      "id": "eid_adha_make_happy",
+      "priority": 94,
+      "category": "kindness",
+      "cooldownDays": 30,
+      "when": { "hijriMonths": [12], "hijriDays": [10] },
+      "title": "أطعم وأسعد خمسة أشخاص",
+      "bodyTemplates": [
+        "تحدي يوم النحر: شارك طعامك وأسعد خمسة أشخاص اليوم، فكل معروف صدقة.",
+        "اجعل من لحم أضحيتك وفرحتك نصيباً لخمسة أشخاص على الأقل."
+      ],
+      "action": { "type": "counter", "target": 5 },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/078_good_manners_and_form_al-adab.json", "id": 52, "grade": "Sahih al-Bukhari 6021" }
+    },
+    {
+      "id": "sunday_remind_monday_fast",
+      "priority": 82,
+      "category": "fasting",
+      "cooldownDays": 5,
+      "when": { "weekdays": [7] },
+      "unless": { "hijriMonths": [10], "hijriDays": [1] },
+      "title": "غداً الاثنين",
+      "bodyTemplates": [
+        "اليوم الأحد، وغداً الاثنين — يوم كان النبي ﷺ يصومه. إن أحببت وكنت قادراً فانوه من الليلة.",
+        "تذكير: غداً يوم الاثنين الذي كان يُسأل النبي ﷺ عن صيامه. هل تنويه؟"
+      ],
+      "action": { "type": "fasting_reminder" },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/013_the_book_of_fasting.json", "id": 256, "grade": "Sahih Muslim 1162 e" },
+      "requiresFastingConsent": true
+    },
+    {
+      "id": "monday_fast_today",
+      "priority": 86,
+      "category": "fasting",
+      "cooldownDays": 5,
+      "when": { "weekdays": [1] },
+      "unless": { "hijriDays": [1, 10, 11, 12, 13], "hijriMonths": [10, 12] },
+      "title": "صيام الاثنين",
+      "bodyTemplates": [
+        "اليوم الاثنين، اليوم الذي وُلد فيه النبي ﷺ ويُصام. إن كنت قادراً فصُمه واجعل لك فيه ذكراً ودعاءً.",
+        "صباح الاثنين: إن نويت الصيام فابدأ يومك بتكبيرة الفجر واستغفار هادئ."
+      ],
+      "action": { "type": "fasting_reminder" },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/013_the_book_of_fasting.json", "id": 256, "grade": "Sahih Muslim 1162 e" },
+      "requiresFastingConsent": true
+    },
+    {
+      "id": "thursday_works_reminder",
+      "priority": 60,
+      "category": "repentance",
+      "cooldownDays": 5,
+      "when": { "weekdays": [4] },
+      "title": "يوم تُعرض فيه الأعمال",
+      "bodyTemplates": [
+        "اليوم الخميس، والأعمال تُعرض فيه على الله. جدّد التوبة اليوم وصلِح ما استطعت مع من بينك وبينه خصومة.",
+        "استغفر سبعين مرة اليوم واصفح عمّن أخطأ في حقك، فذلك من خير ما يُرفع."
+      ],
+      "action": { "type": "counter", "target": 70 },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/045_the_book_of_virtue_enjoining_good_manners_and_joining_of_the_ties_of_kinship.json", "id": 44, "grade": "Sahih Muslim 2565 c" }
+    },
+    {
+      "id": "friday_ghusl_and_early",
+      "priority": 72,
+      "category": "friday",
+      "cooldownDays": 5,
+      "when": { "weekdays": [5], "partOfDay": ["morning", "noon"] },
+      "title": "استعداد الجمعة",
+      "bodyTemplates": [
+        "اليوم الجمعة: اغتسل وتطيّب والبس أحسن ما عندك، وبكّر إلى الصلاة قدر استطاعتك.",
+        "من غُسل الجمعة وتطهره وتبكيره كان له من الأجر ما شاء الله. ابدأ استعدادك الآن."
+      ],
+      "action": { "type": "open_hadith" },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/011_friday_prayer.json", "id": 5, "grade": "Sahih al-Bukhari 880" }
+    },
+    {
+      "id": "friday_supplication_hour",
+      "priority": 75,
+      "category": "friday",
+      "cooldownDays": 5,
+      "when": { "weekdays": [5], "partOfDay": ["afternoon", "evening"] },
+      "title": "ساعة الإجابة يوم الجمعة",
+      "bodyTemplates": [
+        "في يوم الجمعة ساعة لا يوافقها عبد مسلم يسأل الله شيئاً إلا أعطاه إياه. جاهد نفسك على الدعاء فيها.",
+        "خصّص اليوم وقتاً للدعاء بصدق، فالجمعة فيها ساعة إجابة والله قريب مجيب."
+      ],
+      "action": { "type": "counter", "target": 10 },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/011_friday_prayer.json", "id": 59, "grade": "Sahih al-Bukhari 935" }
+    },
+    {
+      "id": "six_of_shawwal",
+      "priority": 90,
+      "category": "fasting",
+      "cooldownDays": 2,
+      "when": { "hijriMonths": [10], "hijriDayMin": 2, "hijriDayMax": 7 },
+      "title": "الست من شوال",
+      "bodyTemplates": [
+        "من صام رمضان ثم أتبعه ستاً من شوال كان كصيام الدهر. اليوم من أيامها المعدودة — إن كنت قادراً فصُمه.",
+        "أيام الست من شوال لا تزال مفتوحة: صم اليوم إن استطعت، وسجّل كم بقي عليك منها."
+      ],
+      "action": { "type": "fasting_reminder" },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/013_the_book_of_fasting.json", "id": 264, "grade": "Sahih Muslim 1164 a" },
+      "requiresFastingConsent": true
+    },
+    {
+      "id": "arafah_fast_nonpilgrim",
+      "priority": 97,
+      "category": "fasting",
+      "cooldownDays": 300,
+      "when": { "hijriMonths": [12], "hijriDays": [9] },
+      "title": "صيام يوم عرفة لغير الحاج",
+      "bodyTemplates": [
+        "اليوم يوم عرفة. لغير الحاج الواقف بعرفة: صيامه يُكفّر السنة الماضية والباقية. إن كنت قادراً فصُمه وادعُ كثيراً.",
+        "يوم عرفة يوم تُقال فيه العثرات وتُجاب فيه الدعوات. لغير الحاج: لا تفوّت صيامه إن استطعت."
+      ],
+      "action": { "type": "fasting_reminder" },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/013_the_book_of_fasting.json", "id": 253, "grade": "Sahih Muslim 1162 b" },
+      "requiresFastingConsent": true,
+      "requiresNotPilgrimAtArafah": true
+    },
+    {
+      "id": "ashura_reminder",
+      "priority": 89,
+      "category": "fasting",
+      "cooldownDays": 300,
+      "when": { "hijriMonths": [1], "hijriDays": [9, 10] },
+      "title": "عاشوراء",
+      "bodyTemplates": [
+        "اليوم من يومي عاشوراء وتاسوعاء. صيام عاشوراء يُكفّر السنة الماضية. إن كنت قادراً فصُمه وجمع معه التاسع مخالفةً لليهود.",
+        "غداً/اليوم عاشوراء: صيامه كفارة لما مضى من السنة. نوِه إن كنت قادراً."
+      ],
+      "action": { "type": "fasting_reminder" },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/013_the_book_of_fasting.json", "id": 253, "grade": "Sahih Muslim 1162 b" },
+      "requiresFastingConsent": true
+    },
+    {
+      "id": "three_days_monthly",
+      "priority": 65,
+      "category": "fasting",
+      "cooldownDays": 20,
+      "when": { "hijriDays": [13] },
+      "title": "ثلاثة أيام من الشهر",
+      "bodyTemplates": [
+        "كان النبي ﷺ يصوم ثلاثة أيام من كل شهر — أي شهرٍ كان. هذه الأيام مناسبة لصيام أحدها إن كنت قادراً.",
+        "ذكرّ نفسك اليوم بأيام الشهر الثلاثة: صم اليوم إن استطعت، وإلا فاجعلها في بقية الشهر."
+      ],
+      "action": { "type": "fasting_reminder" },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/013_the_book_of_fasting.json", "id": 250, "grade": "Sahih Muslim 1160" },
+      "requiresFastingConsent": true
+    },
+    {
+      "id": "month_start_intention",
+      "priority": 70,
+      "category": "intention",
+      "cooldownDays": 25,
+      "when": { "hijriDays": [1] },
+      "title": "نية لشهر جديد",
+      "bodyTemplates": [
+        "شهر هجري جديد: جدّد نيتك وقل «إنما الأعمال بالنيات» واجعل لك عادة واحدة هذا الشهر تلتزمها.",
+        "بداية شهر جديد فرصة: اكتب في قلبك عملاً واحداً تداوم عليه، وابدأه اليوم."
+      ],
+      "action": { "type": "open_hadith" },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/001_revelation.json", "id": 1, "grade": "Sahih al-Bukhari 1" }
+    },
+    {
+      "id": "after_prayer_short_dhikr",
+      "priority": 50,
+      "category": "adhkar",
+      "cooldownDays": 0,
+      "when": { "minutesToNextPrayerMin": 20 },
+      "title": "ذكر قصير بعد الصلاة",
+      "bodyTemplates": [
+        "قل عشر مرات: «سبحان الله وبحمده، سبحان الله العظيم» — كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن.",
+        "بعد صلاتك، لا تُعجل بالقيام: قل عشر مرات «سبحان الله وبحمده» و«سبحان الله العظيم»."
+      ],
+      "action": { "type": "counter", "target": 10 },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/048_the_book_pertaining_to_the_remembrance_of_allah_supplication_repentance_and_seeking_forgiveness.json", "id": 41, "grade": "Sahih Muslim 2694" }
+    },
+    {
+      "id": "night_qiyam_two_rakats",
+      "priority": 58,
+      "category": "night_prayer",
+      "cooldownDays": 1,
+      "when": { "partOfDay": ["night"] },
+      "title": "ركعتان في جوف الليل",
+      "bodyTemplates": [
+        "أفضل الصلاة بعد الفريضة صلاة الليل. قم الليلة بركعتين ولو خفيفتين، وادعُ الله فيهما بما تحب.",
+        "ركعتان في جوف الليل خير من نوم طويل: قم صلِّهما واختمهما بالاستغفار."
+      ],
+      "action": { "type": "counter", "target": 2 },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/013_the_book_of_fasting.json", "id": 261, "grade": "Sahih Muslim 1163 a" }
+    },
+    {
+      "id": "memorize_next_ayah",
+      "priority": 68,
+      "category": "memorization",
+      "cooldownDays": 2,
+      "when": { "weekdays": [1, 2, 3, 4, 5, 6, 7] },
+      "title": "آية جديدة للحفظ",
+      "bodyTemplates": [
+        "خيركم من تعلّم القرآن وعلّمه. احفظ اليوم الآيات القليلة التالية من موضع توقفك، وردّدها عشر مرات.",
+        "آية أو آيتان اليوم خير من كثرة تُنسى غداً. أكمل من حيث توقفت وسمّعها على نفسك."
+      ],
+      "action": { "type": "open_quran_next" },
+      "reference": { "type": "hadith", "collection": "bukhari", "file": "bukhari/066_virtues_of_the_quran.json", "id": 49, "grade": "Sahih al-Bukhari 5027" }
+    },
+    {
+      "id": "secret_kindness",
+      "priority": 55,
+      "category": "kindness",
+      "cooldownDays": 3,
+      "whenContextMin": { "daysSinceLastChallenge": 2 },
+      "title": "إحسان خفي اليوم",
+      "bodyTemplates": [
+        "ما نقص مالٌ من صدقة: تصدّق اليوم ولو بشيء يسير تختاره، واجعله خالصاً لا يعلم به أحد.",
+        "شيء يسير من الصدقة اليوم قد يفتح لك باب خير لا تعلم أين هو. تصدّق بما تستطيع."
+      ],
+      "action": { "type": "counter", "target": 1 },
+      "reference": { "type": "hadith", "collection": "muslim", "file": "muslim/045_the_book_of_virtue_enjoining_good_manners_and_joining_of_the_ties_of_kinship.json", "id": 90, "grade": "Sahih Muslim 2588" }
+    }
+  ]
+}
