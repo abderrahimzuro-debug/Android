@@ -1,0 +1,926 @@
+[
+ {
+  "collection": "bukhari",
+  "file": "bukhari/001_revelation.json",
+  "title": "1 Revelation كتاب بدء الوحى",
+  "count": 7
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/002_belief.json",
+  "title": "2 Belief كتاب الإيمان",
+  "count": 51
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/003_knowledge.json",
+  "title": "3 Knowledge كتاب العلم",
+  "count": 76
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/004_ablutions_wudu.json",
+  "title": "4 Ablutions (Wudu') كتاب الوضوء",
+  "count": 113
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/005_bathing_ghusl.json",
+  "title": "5 Bathing (Ghusl) كتاب الغسل",
+  "count": 45
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/006_menstrual_periods.json",
+  "title": "6 Menstrual Periods كتاب الحيض",
+  "count": 37
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/007_rubbing_hands_and_feet_with_dust_tayammum.json",
+  "title": "7 Rubbing hands and feet with dust (Tayammum) كتاب التيمم",
+  "count": 15
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/008_prayers_salat.json",
+  "title": "8 Prayers (Salat) كتاب الصلاة",
+  "count": 167
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/009_times_of_the_prayers.json",
+  "title": "9 Times of the Prayers كتاب مواقيت الصلاة",
+  "count": 77
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/010_call_to_prayers_adhaan.json",
+  "title": "10 Call to Prayers (Adhaan) كتاب الأذان",
+  "count": 266
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/011_friday_prayer.json",
+  "title": "11 Friday Prayer كتاب الجمعة",
+  "count": 65
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/012_fear_prayer.json",
+  "title": "12 Fear Prayer كتاب صلاة الخوف",
+  "count": 6
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/013_the_two_festivals_eids.json",
+  "title": "13 The Two Festivals (Eids) كتاب العيدين",
+  "count": 37
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/014_witr_prayer.json",
+  "title": "14 Witr Prayer كتاب الوتر",
+  "count": 15
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/015_invoking_allah_for_rain_istisqaa.json",
+  "title": "15 Invoking Allah for Rain (Istisqaa) كتاب الاستسقاء",
+  "count": 34
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/016_eclipses.json",
+  "title": "16 Eclipses كتاب الكسوف",
+  "count": 24
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/017_prostration_during_recital_of_quran.json",
+  "title": "17 Prostration During Recital of Qur'an كتاب سجود القرآن",
+  "count": 13
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/018_shortening_the_prayers_at-taqseer.json",
+  "title": "18 Shortening the Prayers (At-Taqseer) كتاب التقصير",
+  "count": 39
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/019_prayer_at_night_tahajjud.json",
+  "title": "19 Prayer at Night (Tahajjud) كتاب التهجد",
+  "count": 63
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/020_virtues_of_prayer_at_masjid_makkah_and_madinah.json",
+  "title": "20 Virtues of Prayer at Masjid Makkah and Madinah كتاب فضل الصلاة فى مسجد مكة والمدينة",
+  "count": 9
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/021_actions_while_praying.json",
+  "title": "21 Actions while Praying كتاب العمل فى الصلاة",
+  "count": 27
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/022_forgetfulness_in_prayer.json",
+  "title": "22 Forgetfulness in Prayer كتاب السهو",
+  "count": 14
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/023_funerals_al-janaaiz.json",
+  "title": "23 Funerals (Al-Janaa'iz) كتاب الجنائز",
+  "count": 148
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/024_obligatory_charity_tax_zakat.json",
+  "title": "24 Obligatory Charity Tax (Zakat) كتاب الزكاة",
+  "count": 112
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/025_hajj_pilgrimage.json",
+  "title": "25 Hajj (Pilgrimage) كتاب الحج",
+  "count": 247
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/026_umrah_minor_pilgrimage.json",
+  "title": "26 `Umrah (Minor pilgrimage) كتاب العمرة",
+  "count": 30
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/027_pilgrims_prevented_from_completing_the_pilgrimage.json",
+  "title": "27 Pilgrims Prevented from Completing the Pilgrimage كتاب المحصر",
+  "count": 15
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/028_penalty_of_hunting_while_on_pilgrimage.json",
+  "title": "28 Penalty of Hunting while on Pilgrimage كتاب جزاء الصيد",
+  "count": 46
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/029_virtues_of_madinah.json",
+  "title": "29 Virtues of Madinah كتاب فضائل المدينة",
+  "count": 24
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/030_fasting.json",
+  "title": "30 Fasting كتاب الصوم",
+  "count": 112
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/031_praying_at_night_in_ramadaan_taraweeh.json",
+  "title": "31 Praying at Night in Ramadaan (Taraweeh) كتاب صلاة التراويح",
+  "count": 6
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/032_virtues_of_the_night_of_qadr.json",
+  "title": "32 Virtues of the Night of Qadr كتاب فضل ليلة القدر",
+  "count": 11
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/033_retiring_to_a_mosque_for_remembrance_of_allah_itikaf.json",
+  "title": "33 Retiring to a Mosque for Remembrance of Allah (I'tikaf) كتاب الاعتكاف",
+  "count": 21
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/034_sales_and_trade.json",
+  "title": "34 Sales and Trade كتاب البيوع",
+  "count": 184
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/035_sales_in_which_a_price_is_paid_for_goods_to_be_delivered_later_as-salam.json",
+  "title": "35 Sales in which a Price is paid for Goods to be Delivered Later (As-Salam) كتاب السلم",
+  "count": 16
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/036_shufa.json",
+  "title": "36 Shuf'a كتاب الشفعة",
+  "count": 3
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/037_hiring.json",
+  "title": "37 Hiring كتاب الإجارة",
+  "count": 25
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/038_transferance_of_a_debt_from_one_person_to_another_al-hawaala.json",
+  "title": "38 Transferance of a Debt from One Person to Another (Al-Hawaala) كتاب الحوالات",
+  "count": 3
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/039_kafalah.json",
+  "title": "39 Kafalah كتاب الكفالة",
+  "count": 9
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/040_representation_authorization_business_by_proxy.json",
+  "title": "40 Representation, Authorization, Business by Proxy كتاب الوكالة",
+  "count": 18
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/041_agriculture.json",
+  "title": "41 Agriculture كتاب المزارعة",
+  "count": 28
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/042_distribution_of_water.json",
+  "title": "42 Distribution of Water كتاب المساقاة",
+  "count": 31
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/043_loans_payment_of_loans_freezing_of_property_bankruptcy.json",
+  "title": "43 Loans, Payment of Loans, Freezing of Property, Bankruptcy كتاب فى الاستقراض",
+  "count": 24
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/044_khusoomaat.json",
+  "title": "44 Khusoomaat كتاب الخصومات",
+  "count": 15
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/045_lost_things_picked_up_by_someone_luqatah.json",
+  "title": "45 Lost Things Picked up by Someone (Luqatah) كتاب فى اللقطة",
+  "count": 15
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/046_oppressions.json",
+  "title": "46 Oppressions كتاب المظالم",
+  "count": 43
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/047_partnership.json",
+  "title": "47 Partnership كتاب الشركة",
+  "count": 22
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/048_mortgaging.json",
+  "title": "48 Mortgaging كتاب الرهن",
+  "count": 8
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/049_manumission_of_slaves.json",
+  "title": "49 Manumission of Slaves كتاب العتق",
+  "count": 41
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/050_makaatib.json",
+  "title": "50 Makaatib كتاب المكاتب",
+  "count": 6
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/051_gifts.json",
+  "title": "51 Gifts كتاب الهبة وفضلها والتحريض عليها",
+  "count": 68
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/052_witnesses.json",
+  "title": "52 Witnesses كتاب الشهادات",
+  "count": 50
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/053_peacemaking.json",
+  "title": "53 Peacemaking كتاب الصلح",
+  "count": 20
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/054_conditions.json",
+  "title": "54 Conditions كتاب الشروط",
+  "count": 24
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/055_wills_and_testaments_wasaayaa.json",
+  "title": "55 Wills and Testaments (Wasaayaa) كتاب الوصايا",
+  "count": 44
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/056_fighting_for_the_cause_of_allah_jihaad.json",
+  "title": "56 Fighting for the Cause of Allah (Jihaad) كتاب الجهاد والسير",
+  "count": 294
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/057_one-fifth_of_booty_to_the_cause_of_allah_khumus.json",
+  "title": "57 One-fifth of Booty to the Cause of Allah (Khumus) كتاب فرض الخمس",
+  "count": 63
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/058_jizyah_and_mawaadaah.json",
+  "title": "58 Jizyah and Mawaada'ah كتاب الجزية والموادعة",
+  "count": 30
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/059_beginning_of_creation.json",
+  "title": "59 Beginning of Creation كتاب بدء الخلق",
+  "count": 131
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/060_prophets.json",
+  "title": "60 Prophets كتاب أحاديث الأنبياء",
+  "count": 154
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/061_virtues_and_merits_of_the_prophet_pbuh_and_his_companions.json",
+  "title": "61 Virtues and Merits of the Prophet (pbuh) and his Companions كتاب المناقب",
+  "count": 151
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/062_companions_of_the_prophet.json",
+  "title": "62 Companions of the Prophet كتاب فضائل أصحاب النبى صلى الله عليه وسلم",
+  "count": 120
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/063_merits_of_the_helpers_in_madinah_ansaar.json",
+  "title": "63 Merits of the Helpers in Madinah (Ansaar) كتاب مناقب الأنصار",
+  "count": 172
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/064_military_expeditions_led_by_the_prophet_pbuh_al-maghaazi.json",
+  "title": "64 Military Expeditions led by the Prophet (pbuh) (Al-Maghaazi) كتاب المغازى",
+  "count": 488
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/065_prophetic_commentary_on_the_quran_tafseer_of_the_prophet_pbuh.json",
+  "title": "65 Prophetic Commentary on the Qur'an (Tafseer of the Prophet (pbuh)) كتاب التفسير",
+  "count": 499
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/066_virtues_of_the_quran.json",
+  "title": "66 Virtues of the Qur'an كتاب فضائل القرآن",
+  "count": 87
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/067_wedlock_marriage_nikaah.json",
+  "title": "67 Wedlock, Marriage (Nikaah) كتاب النكاح",
+  "count": 183
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/068_divorce.json",
+  "title": "68 Divorce كتاب الطلاق",
+  "count": 95
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/069_supporting_the_family.json",
+  "title": "69 Supporting the Family كتاب النفقات",
+  "count": 22
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/070_food_meals.json",
+  "title": "70 Food, Meals كتاب الأطعمة",
+  "count": 95
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/071_sacrifice_on_occasion_of_birth_aqiqa.json",
+  "title": "71 Sacrifice on Occasion of Birth (`Aqiqa) كتاب العقيقة",
+  "count": 9
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/072_hunting_slaughtering.json",
+  "title": "72 Hunting, Slaughtering كتاب الذبائح والصيد",
+  "count": 69
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/073_al-adha_festival_sacrifice_adaahi.json",
+  "title": "73 Al-Adha Festival Sacrifice (Adaahi) كتاب الأضاحي",
+  "count": 30
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/074_drinks.json",
+  "title": "74 Drinks كتاب الأشربة",
+  "count": 65
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/075_patients.json",
+  "title": "75 Patients كتاب المرضى",
+  "count": 37
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/076_medicine.json",
+  "title": "76 Medicine كتاب الطب",
+  "count": 93
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/077_dress.json",
+  "title": "77 Dress كتاب اللباس",
+  "count": 185
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/078_good_manners_and_form_al-adab.json",
+  "title": "78 Good Manners and Form (Al-Adab) كتاب الأدب",
+  "count": 250
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/079_asking_permission.json",
+  "title": "79 Asking Permission كتاب الاستئذان",
+  "count": 75
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/080_invocations.json",
+  "title": "80 Invocations كتاب الدعوات",
+  "count": 106
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/081_to_make_the_heart_tender_ar-riqaq.json",
+  "title": "81 To make the Heart Tender (Ar-Riqaq) كتاب الرقاق",
+  "count": 181
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/082_divine_will_al-qadar.json",
+  "title": "82 Divine Will (Al-Qadar) كتاب القدر",
+  "count": 26
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/083_oaths_and_vows.json",
+  "title": "83 Oaths and Vows كتاب الأيمان والنذور",
+  "count": 84
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/084_expiation_for_unfulfilled_oaths.json",
+  "title": "84 Expiation for Unfulfilled Oaths كتاب كفارات الأيمان",
+  "count": 15
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/085_laws_of_inheritance_al-faraaid.json",
+  "title": "85 Laws of Inheritance (Al-Faraa'id) كتاب الفرائض",
+  "count": 47
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/086_limits_and_punishments_set_by_allah_hudood.json",
+  "title": "86 Limits and Punishments set by Allah (Hudood) كتاب الحدود",
+  "count": 81
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/087_blood_money_ad-diyat.json",
+  "title": "87 Blood Money (Ad-Diyat) كتاب الديات",
+  "count": 55
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/088_apostates.json",
+  "title": "88 Apostates كتاب استتابة المرتدين والمعاندين وقتالهم",
+  "count": 21
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/089_statements_made_under_coercion.json",
+  "title": "89 (Statements made under) Coercion كتاب الإكراه",
+  "count": 13
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/090_tricks.json",
+  "title": "90 Tricks كتاب الحيل",
+  "count": 28
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/091_interpretation_of_dreams.json",
+  "title": "91 Interpretation of Dreams كتاب التعبير",
+  "count": 61
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/092_afflictions_and_the_end_of_the_world.json",
+  "title": "92 Afflictions and the End of the World كتاب الفتن",
+  "count": 83
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/093_judgments_ahkaam.json",
+  "title": "93 Judgments (Ahkaam) كتاب الأحكام",
+  "count": 84
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/094_wishes.json",
+  "title": "94 Wishes كتاب التمنى",
+  "count": 20
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/095_accepting_information_given_by_a_truthful_person.json",
+  "title": "95 Accepting Information Given by a Truthful Person كتاب أخبار الآحاد",
+  "count": 21
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/096_holding_fast_to_the_quran_and_sunnah.json",
+  "title": "96 Holding Fast to the Qur'an and Sunnah كتاب الاعتصام بالكتاب والسنة",
+  "count": 97
+ },
+ {
+  "collection": "bukhari",
+  "file": "bukhari/097_oneness_uniqueness_of_allah_tawheed.json",
+  "title": "97 Oneness, Uniqueness of Allah (Tawheed) كتاب التوحيد",
+  "count": 188
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/001_the_book_of_faith.json",
+  "title": "1 The Book of Faith كتاب الإيمان",
+  "count": 439
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/002_the_book_of_purification.json",
+  "title": "2 The Book of Purification كتاب الطهارة",
+  "count": 144
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/003_the_book_of_menstruation.json",
+  "title": "3 The Book of Menstruation كتاب الحيض",
+  "count": 157
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/004_the_book_of_prayers.json",
+  "title": "4 The Book of Prayers كتاب الصلاة",
+  "count": 322
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/005_the_book_of_mosques_and_places_of_prayer.json",
+  "title": "5 The Book of Mosques and Places of Prayer كتاب الْمَسَاجِدِ وَمَوَاضِعِ الصَّلاَةِ",
+  "count": 402
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/006_the_book_of_prayer_-_travellers.json",
+  "title": "6 The Book of Prayer - Travellers كتاب صلاة المسافرين وقصرها",
+  "count": 378
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/007_the_book_of_prayer_-_friday.json",
+  "title": "7 The Book of Prayer - Friday كتاب الجمعة",
+  "count": 93
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/008_the_book_of_prayer_-_two_eids.json",
+  "title": "8 The Book of Prayer - Two Eids كتاب صلاة العيدين",
+  "count": 24
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/009_the_book_of_prayer_-_rain.json",
+  "title": "9 The Book of Prayer - Rain كتاب صلاة الاستسقاء‏",
+  "count": 19
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/010_the_book_of_prayer_-_eclipses.json",
+  "title": "10 The Book of Prayer - Eclipses كتاب الكسوف",
+  "count": 31
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/011_the_book_of_prayer_-_funerals.json",
+  "title": "11 The Book of Prayer - Funerals كتاب الجنائز",
+  "count": 138
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/012_the_book_of_zakat.json",
+  "title": "12 The Book of Zakat كتاب الزكاة",
+  "count": 231
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/013_the_book_of_fasting.json",
+  "title": "13 The Book of Fasting كتاب الصيام",
+  "count": 285
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/014_the_book_of_itikaf.json",
+  "title": "14 The Book of I'tikaf كتاب الاعتكاف",
+  "count": 11
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/015_the_book_of_pilgrimage.json",
+  "title": "15 The Book of Pilgrimage كتاب الحج",
+  "count": 601
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/016_the_book_of_marriage.json",
+  "title": "16 The Book of Marriage كتاب النكاح",
+  "count": 169
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/017_the_book_of_suckling.json",
+  "title": "17 The Book of Suckling كتاب الرضاع",
+  "count": 84
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/018_the_book_of_divorce.json",
+  "title": "18 The Book of Divorce كتاب الطلاق",
+  "count": 87
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/019_the_book_of_invoking_curses.json",
+  "title": "19 The Book of Invoking Curses كتاب اللعان",
+  "count": 27
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/020_the_book_of_emancipating_slaves.json",
+  "title": "20 The Book of Emancipating Slaves كتاب العتق",
+  "count": 30
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/021_the_book_of_transactions.json",
+  "title": "21 The Book of Transactions كتاب البيوع",
+  "count": 160
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/022_the_book_of_musaqah.json",
+  "title": "22 The Book of Musaqah كتاب المساقاة",
+  "count": 178
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/023_the_book_of_the_rules_of_inheritance.json",
+  "title": "23 The Book of the Rules of Inheritance كتاب الفرائض",
+  "count": 23
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/024_the_book_of_gifts.json",
+  "title": "24 The Book of Gifts كتاب الهبات",
+  "count": 41
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/025_the_book_of_wills.json",
+  "title": "25 The Book of Wills كتاب الوصية",
+  "count": 31
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/026_the_book_of_vows.json",
+  "title": "26 The Book of Vows كتاب النذر",
+  "count": 18
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/027_the_book_of_oaths.json",
+  "title": "27 The Book of Oaths كتاب الأيمان",
+  "count": 88
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/028_the_book_of_oaths_muharibin__qasas_retaliation_and_diyat_blood_money.json",
+  "title": "28 The Book of Oaths, Muharibin , Qasas (Retaliation), and Diyat (Blood Money) كتاب القسامة والمحاربين والقصاص والديات",
+  "count": 56
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/029_the_book_of_legal_punishments.json",
+  "title": "29 The Book of Legal Punishments كتاب الحدود",
+  "count": 72
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/030_the_book_of_judicial_decisions.json",
+  "title": "30 The Book of Judicial Decisions كتاب الأقضية",
+  "count": 28
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/031_the_book_of_lost_property.json",
+  "title": "31 The Book of Lost Property كتاب اللقطة",
+  "count": 20
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/032_the_book_of_jihad_and_expeditions.json",
+  "title": "32 The Book of Jihad and Expeditions كتاب الجهاد والسير",
+  "count": 182
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/033_the_book_on_government.json",
+  "title": "33 The Book on Government كتاب الإمارة",
+  "count": 266
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/034_the_book_of_hunting_slaughter_and_what_may_be_eaten.json",
+  "title": "34 The Book of Hunting, Slaughter, and what may be Eaten كتاب الصيد والذبائح وما يؤكل من الحيوان",
+  "count": 92
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/035_the_book_of_sacrifices.json",
+  "title": "35 The Book of Sacrifices كتاب الأضاحى",
+  "count": 62
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/036_the_book_of_drinks.json",
+  "title": "36 The Book of Drinks كتاب الأشربة",
+  "count": 257
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/037_the_book_of_clothes_and_adornment.json",
+  "title": "37 The Book of Clothes and Adornment كتاب اللباس والزينة",
+  "count": 193
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/038_the_book_of_manners_and_etiquette.json",
+  "title": "38 The Book of Manners and Etiquette كتاب الآداب",
+  "count": 60
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/039_the_book_of_greetings.json",
+  "title": "39 The Book of Greetings كتاب السلام",
+  "count": 212
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/040_the_book_concerning_the_use_of_correct_words.json",
+  "title": "40 The Book Concerning the Use of Correct Words كتاب الألفاظ من الأدب وغيرها",
+  "count": 23
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/041_the_book_of_poetry.json",
+  "title": "41 The Book of Poetry كتاب الشعر",
+  "count": 11
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/042_the_book_of_dreams.json",
+  "title": "42 The Book of Dreams كتاب الرؤيا",
+  "count": 41
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/043_the_book_of_virtues.json",
+  "title": "43 The Book of Virtues كتاب الفضائل",
+  "count": 226
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/044_the_book_of_the_merits_of_the_companions.json",
+  "title": "44 The Book of the Merits of the Companions كتاب فضائل الصحابة رضى الله تعالى عنهم",
+  "count": 328
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/045_the_book_of_virtue_enjoining_good_manners_and_joining_of_the_ties_of_kinship.json",
+  "title": "45 The Book of Virtue, Enjoining Good Manners, and Joining of the Ties of Kinship كتاب البر والصلة والآداب",
+  "count": 217
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/046_the_book_of_destiny.json",
+  "title": "46 The Book of Destiny كتاب القدر",
+  "count": 52
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/047_the_book_of_knowledge.json",
+  "title": "47 The Book of Knowledge كتاب العلم",
+  "count": 30
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/048_the_book_pertaining_to_the_remembrance_of_allah_supplication_repentance_and_seeking_forgiveness.json",
+  "title": "48 The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness كتاب الذكر والدعاء والتوبة والاستغفار",
+  "count": 127
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/049_the_book_of_heart-melting_traditions.json",
+  "title": "49 The Book of Heart-Melting Traditions كتاب الرقاق",
+  "count": 15
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/050_the_book_of_repentance.json",
+  "title": "50 The Book of Repentance كتاب التوبة",
+  "count": 68
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/051_characteristics_of_the_hypocrites_and_rulings_concerning_them.json",
+  "title": "51 Characteristics of The Hypocrites And Rulings Concerning Them كتاب صفات المنافقين وأحكامهم",
+  "count": 21
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/052_characteristics_of_the_day_of_judgment_paradise_and_hell.json",
+  "title": "52 Characteristics of the Day of Judgment, Paradise, and Hell كتاب صفة القيامة والجنة والنار",
+  "count": 82
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/053_the_book_of_paradise_its_description_its_bounties_and_its_inhabitants.json",
+  "title": "53 The Book of Paradise, its Description, its Bounties and its Inhabitants كتاب الجنة وصفة نعيمها وأهلها",
+  "count": 103
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/054_the_book_of_tribulations_and_portents_of_the_last_hour.json",
+  "title": "54 The Book of Tribulations and Portents of the Last Hour كتاب الفتن وأشراط الساعة",
+  "count": 177
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/055_the_book_of_zuhd_and_softening_of_hearts.json",
+  "title": "55 The Book of Zuhd and Softening of Hearts كتاب الزهد والرقائق",
+  "count": 96
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/056_the_book_of_commentary_on_the_quran.json",
+  "title": "56 The Book of Commentary on the Qur'an كتاب التفسير",
+  "count": 40
+ },
+ {
+  "collection": "muslim",
+  "file": "muslim/introduction.json",
+  "title": "Introduction المقدمة",
+  "count": 91
+ }
+]
