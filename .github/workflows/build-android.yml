@@ -3,7 +3,7 @@ name: Build Android
 on:
   push:
     branches:
-      - arena/affb745b-android
+      - arena/36bb73f5-android
   workflow_dispatch:
 
 permissions:
@@ -31,14 +31,34 @@ jobs:
           gradle-version: '8.9'
 
       - name: Verify assets unchanged
-        run: git diff --exit-code 0b64d47493f57ddd55b5c03a2b094a7ca7d8a96f HEAD -- app/src/main/assets
+        run: git diff --exit-code 0b64d47493f57ddd55b5c03a2b094a7ca7d8a96f HEAD -- app/src/main/assets/
 
-      - name: Build debug APK
-        run: gradle wrapper --gradle-version 8.9 --distribution-type bin && ./gradlew assembleDebug --stacktrace
+      - name: Test, lint and build debug APK
+        run: |
+          run_build() {
+            gradle wrapper --gradle-version 8.9 --distribution-type bin && ./gradlew testDebugUnitTest lintDebug assembleDebug --stacktrace
+          }
+          if ! output=$(run_build 2>&1); then
+            printf '%s\n' "$output"
+            summary=$(printf '%s\n' "$output" | grep -E -A 8 'FAILURE:|What went wrong|Could not|error:|(^|[[:space:]])e:|BUILD FAILED|not found|No matching|Unsupported|SDK location|SDK directory|Lint found|Errors found' | tail -n 35 || true)
+            if [ -z "$summary" ]; then summary=$(printf '%s\n' "$output" | tail -n 35); fi
+            summary=${summary//'%'/'%25'}
+            summary=${summary//$'\r'/'%0D'}
+            summary=${summary//$'\n'/'%0A'}
+            printf '::error::%s\n' "$summary"
+            exit 1
+          fi
+          printf '%s\n' "$output"
 
       - name: Print debug APK size
         run: |
-          printf 'APK size: %s bytes\n' "$(stat -c %s app/build/outputs/apk/debug/app-debug.apk)"
+          size=$(stat -c %s app/build/outputs/apk/debug/app-debug.apk)
+          printf 'APK size: %s bytes\n' "$size"
+          printf '::notice::APK size: %s bytes\n' "$size"
+          if [ "$size" -gt 250000000 ]; then
+            printf '::error::APK exceeds 250 MB (%s bytes)\n' "$size"
+            exit 1
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
