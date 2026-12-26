@@ -34,7 +34,21 @@ jobs:
         run: git diff --exit-code 0b64d47493f57ddd55b5c03a2b094a7ca7d8a96f HEAD -- app/src/main/assets
 
       - name: Build debug APK
-        run: gradle wrapper --gradle-version 8.9 --distribution-type bin && ./gradlew assembleDebug --stacktrace
+        run: |
+          run_build() {
+            gradle wrapper --gradle-version 8.9 --distribution-type bin && ./gradlew assembleDebug --stacktrace
+          }
+          if ! output=$(run_build 2>&1); then
+            printf '%s\n' "$output"
+            summary=$(printf '%s\n' "$output" | grep -E -A 8 'FAILURE:|What went wrong|Could not|error:|BUILD FAILED|not found|No matching|Unsupported|SDK location|SDK directory' | tail -n 35 || true)
+            if [ -z "$summary" ]; then summary=$(printf '%s\n' "$output" | tail -n 35); fi
+            summary=${summary//'%'/'%25'}
+            summary=${summary//$'\r'/'%0D'}
+            summary=${summary//$'\n'/'%0A'}
+            printf '::error::%s\n' "$summary"
+            exit 1
+          fi
+          printf '%s\n' "$output"
 
       - name: Print debug APK size
         run: |
