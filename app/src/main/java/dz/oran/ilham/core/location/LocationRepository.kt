@@ -25,7 +25,7 @@ class LocationRepository(private val context: Context) {
         val providers = listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
             .filter { runCatching { service.isProviderEnabled(it) }.getOrDefault(false) }
         val lastKnown = providers.mapNotNull { provider ->
-            runCatching { service.getLastKnownLocation(provider) }.getOrNull()
+            try { service.getLastKnownLocation(provider) } catch (_: SecurityException) { null }
         }.maxByOrNull { it.time }
         if (lastKnown != null && System.currentTimeMillis() - lastKnown.time < 5 * 60_000) return@withContext lastKnown
         for (provider in providers) {
