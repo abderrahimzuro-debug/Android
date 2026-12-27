@@ -30,6 +30,11 @@ jobs:
         run: |
           kotlinc app/src/main/java/dz/oran/ilham/feature/home/TabularIslamicCalendar.kt tools/TabularCalendarChecks.kt -include-runtime -d "$RUNNER_TEMP/tabular-calendar.jar"
           java -jar "$RUNNER_TEMP/tabular-calendar.jar"
+      - name: Compile and run Qur'an page and bundled corpus checks
+        run: |
+          kotlinc app/src/main/java/dz/oran/ilham/core/data/QuranPagination.kt tools/QuranPageChecks.kt -include-runtime -d "$RUNNER_TEMP/quran-pages.jar"
+          java -jar "$RUNNER_TEMP/quran-pages.jar"
+          python3 tools/check-quran-pages.py
 
   emulator:
     runs-on: ubuntu-latest
@@ -49,6 +54,8 @@ jobs:
         run: bash tools/start-android17-emulator.sh "$RUNNER_TEMP/ilham-evidence"
       - name: Install APK and verify the home screen
         run: bash tools/verify-launch.sh emulator-5554 "$RUNNER_TEMP/ilham-apk/app-debug.apk" "$RUNNER_TEMP/ilham-evidence" 37
+      - name: Verify Qur'an Page Mode on the emulator (Hafs then Warsh)
+        run: bash tools/verify-page-mode.sh emulator-5554 "$RUNNER_TEMP/ilham-evidence"
       - name: Upload emulator evidence and logcat
         if: always()
         uses: actions/upload-artifact@v4

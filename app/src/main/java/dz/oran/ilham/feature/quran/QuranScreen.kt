@@ -18,11 +18,14 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -42,6 +45,8 @@ import dz.oran.ilham.core.ui.EmptyState
 import dz.oran.ilham.core.ui.LoadingState
 import dz.oran.ilham.core.ui.SearchField
 import dz.oran.ilham.core.ui.SectionHeader
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun QuranScreen(viewModel: QuranViewModel, fonts: AppFonts) {
@@ -54,28 +59,37 @@ fun QuranScreen(viewModel: QuranViewModel, fonts: AppFonts) {
     val error by viewModel.error.collectAsState()
     val selected by viewModel.selected.collectAsState()
     val target by viewModel.target.collectAsState()
-    val surah = corpus?.surahs?.firstOrNull { it.number == selected }
-    if (loading && corpus == null) { LoadingState(); return }
-    if (error && corpus == null) { EmptyState(stringResource(R.string.error_data)); return }
+    val page by viewModel.page.collectAsState()
+    val data = corpus
+    val surah = data?.surahs?.firstOrNull { it.number == selected }
+    if (loading && data == null) { LoadingState(); return }
+    if (error && data == null) { EmptyState(stringResource(R.string.error_data)); return }
+    if (data == null) return
+    if (settings.quranMode == "page") {
+        QuranPageScreen(data, page, settings.riwayah, fonts, viewModel::setMode, viewModel::goToPage, viewModel::stepPage, viewModel::select)
+        return
+    }
     if (surah != null) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             if (maxWidth >= 840.dp) Row(Modifier.fillMaxSize()) {
-                Box(Modifier.weight(.32f)) { SurahList(corpus?.surahs ?: emptyList(), fonts, { viewModel.select(it) }) }
-                Box(Modifier.weight(.68f)) { SurahScreen(surah, target, settings.riwayah, fonts, viewModel::clearSelection) }
-            } else SurahScreen(surah, target, settings.riwayah, fonts, viewModel::clearSelection)
+                Box(Modifier.weight(.32f)) { SurahList(data.surahs, fonts, { viewModel.select(it) }) }
+                Box(Modifier.weight(.68f)) { SurahScreen(surah, target, settings.riwayah, fonts, viewModel::clearSelection, viewModel::setMode, viewModel::recordScroll) }
+            } else SurahScreen(surah, target, settings.riwayah, fonts, viewModel::clearSelection, viewModel::setMode, viewModel::recordScroll)
         }
         return
     }
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement=Arrangement.spacedBy(12.dp)) {
         SectionHeader(stringResource(R.string.quran_title))
+        QuranModeSwitch(settings.quranMode, viewModel::setMode)
         SearchField(query, viewModel::search, stringResource(R.string.quran_search))
+        if (settings.quranPosition(settings.riwayah) != null) TextButton(onClick=viewModel::resume) { Text(stringResource(R.string.quran_resume)) }
         when {
             searching -> LoadingState()
             query.isNotBlank() && results.isEmpty() -> EmptyState(stringResource(R.string.search_empty))
             query.isNotBlank() -> LazyColumn(Modifier.fillMaxSize(), verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 items(results, key={it.id}) { ayah -> QuranResult(ayah, query, fonts) { viewModel.select(ayah.surahNo, ayah.ayahNo) } }
             }
-            else -> SurahList(corpus?.surahs ?: emptyList(), fonts, { viewModel.select(it) })
+            else -> SurahList(data.surahs, fonts, { viewModel.select(it) })
         }
     }
 }
@@ -109,15 +123,32 @@ private fun QuranResult(ayah: QuranAyah, query: String, fonts: AppFonts, onClick
 }
 
 @Composable
-private fun SurahScreen(surah: Surah, target: Int?, riwayah: String, fonts: AppFonts, back: () -> Unit) {
+private fun SurahScreen(
+    surah: Surah,
+    target: Int?,
+    riwayah: String,
+    fonts: AppFonts,
+    back: () -> Unit,
+    setMode: (String) -> Unit,
+    recordScroll: (Int, Int) -> Unit,
+) {
     val state = rememberLazyListState()
     val font = if (riwayah == "warsh") fonts.amiri else fonts.hafs
-    LaunchedEffect(target, surah.number) { if (target != null) state.scrollToItem((surah.ayahs.indexOfFirst { it.ayahNo == target }).coerceAtLeast(0)) }
+    val scrollPosition = remember(surah.number, riwayah) { { index: Int -> surah.ayahs.getOrNull(index)?.ayahNo?.let { recordScroll(surah.number, it) } } }
+    LaunchedEffect(target, surah.number, riwayah) { state.scrollToItem(if (target == null) 0 else surah.ayahs.indexOfFirst { it.ayahNo == target }.coerceAtLeast(0)) }
+    LaunchedEffect(surah.number, riwayah) {
+        var interacted = false
+        snapshotFlow { state.isScrollInProgress to state.firstVisibleItemIndex }.collectLatest { (moving, index) ->
+            if (moving) interacted = true
+            if (interacted) { delay(if (moving) 300 else 150); scrollPosition(index) }
+        }
+    }
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically) {
             IconButton(onClick=back) { AppIcon(AppIconKind.BACK) }
-            Text(surah.nameAr, fontFamily=fonts.amiriBold, style=MaterialTheme.typography.headlineMedium)
+            Text(surah.nameAr, fontFamily=fonts.amiriBold, style=MaterialTheme.typography.headlineMedium, modifier=Modifier.weight(1f))
         }
+        QuranModeSwitch("scroll", setMode)
         Box(Modifier.fillMaxSize(), contentAlignment=Alignment.TopCenter) {
             LazyColumn(Modifier.fillMaxWidth().widthIn(max=720.dp), state=state, verticalArrangement=Arrangement.spacedBy(12.dp)) {
                 itemsIndexed(surah.ayahs, key={_, ayah -> ayah.id}) { index, ayah ->
