@@ -8,6 +8,22 @@ if [[ -z "$sdk" ]]; then
 fi
 evidence=${1:?}
 mkdir -p "$evidence"
+report_failure() {
+    local status=$?
+    if (( status == 0 )); then return; fi
+    for file in sdk-packages.txt sdk-licenses.txt sdk-install.txt avd-devices.txt avd-create.txt emulator.log; do
+        if [[ -s "$evidence/$file" ]]; then
+            local summary
+            summary=$(tail -n 12 "$evidence/$file")
+            printf '%s:\n%s\n' "$file" "$summary" >&2
+            summary=${summary//'%'/'%25'}
+            summary=${summary//$'\r'/'%0D'}
+            summary=${summary//$'\n'/'%0A'}
+            printf '::error::%s: %s\n' "$file" "$summary"
+        fi
+    done
+}
+trap report_failure EXIT
 sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
 avdmanager="$sdk/cmdline-tools/latest/bin/avdmanager"
 if [[ ! -x "$sdkmanager" ]]; then sdkmanager=$(command -v sdkmanager); fi
@@ -28,6 +44,7 @@ for api in android-37 android-37.0; do
 done
 if [[ -z "$image" ]]; then
     printf 'No stable Android 17 (API 37) x86_64 system image found.\n' >&2
+    printf '::error::No stable Android 17 (API 37) x86_64 system image found.\n'
     grep -i 'system-images;android-37' "$evidence/sdk-packages.txt" >&2 || true
     exit 1
 fi
