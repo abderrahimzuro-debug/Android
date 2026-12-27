@@ -40,7 +40,7 @@ collect() {
         annotate 'Page Mode failure' "$last_checkpoint"
         if [[ -s "$evidence/page-ui-current.xml" ]]; then
             local summary
-            summary=$(grep -oE '(text|content-desc)="[^"]+"' "$evidence/page-ui-current.xml" | head -n 20 || true)
+            summary=$(grep -oE '(text|content-desc)="[^"]+"' "$evidence/page-ui-current.xml" | head -n 45 || true)
             printf '%s\n' "$summary" >&2
             annotate 'Page Mode accessibility text' "$summary"
         fi
@@ -141,6 +141,18 @@ if mode == 'field':
         if 'EditText' in node.get('class', '') and visible(bounds(node)):
             print(*coordinate(node, parents)); sys.exit(0)
     sys.exit(1)
+if mode == 'nav':
+    direction, target = pattern.split(':')
+    fraction = {'quran': 0.7 if direction == 'rtl' else 0.3, 'settings': 0.1 if direction == 'rtl' else 0.9}[target]
+    candidates = []
+    for node, parents in nodes:
+        rect = bounds(node)
+        if node.get('clickable') == 'true' and inside(rect) and rect[1] > height * 0.75 and rect[2]-rect[0] >= width * 0.08 and rect[3]-rect[1] >= height * 0.025:
+            candidates.append((abs((rect[0]+rect[2])/2-width*fraction), node, parents))
+    if candidates:
+        _, node, parents = min(candidates, key=lambda item: item[0])
+        print(*coordinate(node, parents)); sys.exit(0)
+    sys.exit(1)
 if mode == 'layout':
     if pattern == 'rtl':
         patterns = {'scroll':'^وضع التمرير$','page-mode':'^وضع الصفحات$','previous':'^السابق$','page':'الصفحة [0-9]+\s*/\s*604','next':'^التالي$','jump-page':'^انتقل إلى صفحة$','jump-surah':'^انتقل إلى سورة$'}
@@ -195,6 +207,27 @@ tap_pattern() {
     done
     printf 'Could not tap UI text: %s\n' "$pattern" >&2
     return 1
+}
+tap_nav() {
+    local target=$1 direction=$2 point pattern
+    if [[ "$target" == quran ]]; then pattern="^(Qur’an|Qur'an|القرآن)$"; else pattern='^(Settings|الإعدادات)$'; fi
+    for ((i=0; i<15; i++)); do
+        if dump && point=$(ui_match node "$pattern"); then break; fi
+        if dump && point=$(ui_match nav "$direction:$target"); then break; fi
+        sleep 1
+    done
+    if [[ -z "${point:-}" ]]; then
+        if [[ "$target" == quran ]]; then
+            if [[ "$direction" == rtl ]]; then x=$((screen_width*7/10)); else x=$((screen_width*3/10)); fi
+        else
+            if [[ "$direction" == rtl ]]; then x=$((screen_width/10)); else x=$((screen_width*9/10)); fi
+        fi
+        y=$((screen_height-density*60/160))
+    else
+        read -r x y <<< "$point"
+    fi
+    adb_cmd shell input tap "$x" "$y"
+    sleep 0.5
 }
 scroll_down() {
     adb_cmd shell input swipe "$((screen_width/2))" "$((screen_height*75/100))" "$((screen_width/2))" "$((screen_height*35/100))" 350
@@ -257,7 +290,8 @@ jump_page() {
 restart_quran() {
     adb_cmd shell am force-stop dz.oran.ilham
     adb_cmd shell am start -W -n dz.oran.ilham/.MainActivity > "$evidence/page-relaunch.txt"
-    tap_pattern "^(Qur’an|Qur'an|القرآن)$"
+    wait_text '^(Prayer times|مواقيت الصلاة)$'
+    tap_nav quran rtl
 }
 check_special() {
     local start=$1 end=$2 ayah=$3 snippet=$4
@@ -275,9 +309,9 @@ check_special() {
 }
 
 checkpoint 'Configured 320dp / 130% and relaunched the exact APK'
-wait_text "^(Qur’an|Qur'an|القرآن)$"
-tap_pattern "^(Qur’an|Qur'an|القرآن)$"
-checkpoint 'Opened the Qur’an tab; selecting Page Mode'
+wait_text '^(Prayer times|مواقيت الصلاة)$'
+tap_nav quran rtl
+checkpoint 'Tapped Qur’an navigation; waiting for the Page Mode button'
 tap_pattern '^(Page mode|وضع الصفحات)$'
 checkpoint 'Tapped Page Mode; waiting for Hafs page 1'
 wait_page 1
@@ -303,10 +337,10 @@ wait_page 2
 capture hafs-restored
 checkpoint 'Hafs next, swipe, page/surah jumps and restart restore passed'
 
-tap_pattern '^(Settings|الإعدادات)$'
+tap_nav settings rtl
 ensure_tap '^(Warsh|ورش)$'
 wait_text '^(Warsh|ورش)$'
-tap_pattern "^(Qur’an|Qur'an|القرآن)$"
+tap_nav quran rtl
 wait_page 1
 wait_text 'الحمد لله رب العالمين'
 checkpoint 'Warsh page 1 rendered; Hafs-to-Warsh switch passed'
@@ -338,10 +372,10 @@ wait_page 356
 capture warsh-restored
 checkpoint 'Warsh next, swipe, four special ranges and restart restore passed'
 
-tap_pattern '^(Settings|الإعدادات)$'
+tap_nav settings rtl
 ensure_tap '^(English|الإنجليزية)$'
 wait_text '^Settings$'
-tap_pattern "^(Qur’an|Qur'an|القرآن)$"
+tap_nav quran ltr
 wait_page 356
 assert_layout ltr
 capture warsh-en-356
