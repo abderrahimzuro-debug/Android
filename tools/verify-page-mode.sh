@@ -4,8 +4,21 @@ set -euo pipefail
 serial=${1:?ADB serial required}
 evidence=${2:?Evidence directory required}
 mkdir -p "$evidence"
+last_checkpoint='initializing'
 
 adb_cmd() { adb -s "$serial" "$@"; }
+annotate() {
+    local title=$1 text=$2
+    text=${text//'%'/'%25'}
+    text=${text//$'\r'/'%0D'}
+    text=${text//$'\n'/'%0A'}
+    printf '::error::%s: %s\n' "$title" "$text"
+}
+checkpoint() {
+    last_checkpoint=$1
+    printf '%s\n' "$last_checkpoint" | tee -a "$evidence/page-progress.txt"
+    printf '::notice::%s\n' "$last_checkpoint"
+}
 process_alive() {
     adb_cmd shell pidof dz.oran.ilham 2>/dev/null | tr -d '\r' | grep -Eq '[0-9]+' ||
         adb_cmd shell ps -A 2>/dev/null | grep -Fq 'dz.oran.ilham'
@@ -21,10 +34,15 @@ collect() {
     local status=$?
     adb_cmd logcat -d -v threadtime > "$evidence/page-logcat.txt" 2>&1 || true
     adb_cmd shell dumpsys activity activities > "$evidence/page-activities.txt" 2>&1 || true
+    adb_cmd exec-out screencap -p > "$evidence/page-failure.png" 2>/dev/null || true
     if (( status != 0 )); then
-        printf 'FAIL: Qur’an Page Mode verification (exit %s).\n' "$status" > "$evidence/page-result.txt"
+        printf 'FAIL: Qur’an Page Mode verification (exit %s) after %s.\n' "$status" "$last_checkpoint" > "$evidence/page-result.txt"
+        annotate 'Page Mode failure' "$last_checkpoint"
         if [[ -s "$evidence/page-ui-current.xml" ]]; then
-            grep -oE '(text|content-desc)="[^"]+"' "$evidence/page-ui-current.xml" | head -n 35 >&2 || true
+            local summary
+            summary=$(grep -oE '(text|content-desc)="[^"]+"' "$evidence/page-ui-current.xml" | head -n 20 || true)
+            printf '%s\n' "$summary" >&2
+            annotate 'Page Mode accessibility text' "$summary"
         fi
         if [[ -s "$evidence/page-logcat.txt" ]]; then
             grep -A 45 -B 3 -E 'FATAL EXCEPTION|IlhamCrash|Process: dz\.oran\.ilham|AndroidRuntime' "$evidence/page-logcat.txt" | head -n 65 >&2 || true
@@ -125,9 +143,9 @@ if mode == 'field':
     sys.exit(1)
 if mode == 'layout':
     if pattern == 'rtl':
-        patterns = {'scroll':'^وضع التمرير$','page-mode':'^وضع الصفحات$','previous':'^السابق$','page':'^الصفحة [0-9]+ / 604$','next':'^التالي$','jump-page':'^انتقل إلى صفحة$','jump-surah':'^انتقل إلى سورة$'}
+        patterns = {'scroll':'^وضع التمرير$','page-mode':'^وضع الصفحات$','previous':'^السابق$','page':'الصفحة [0-9]+\s*/\s*604','next':'^التالي$','jump-page':'^انتقل إلى صفحة$','jump-surah':'^انتقل إلى سورة$'}
     else:
-        patterns = {'scroll':'^Scroll mode$','page-mode':'^Page mode$','previous':'^Previous$','page':'^Page [0-9]+ / 604$','next':'^Next$','jump-page':'^Jump to page$','jump-surah':'^Jump to surah$'}
+        patterns = {'scroll':'^Scroll mode$','page-mode':'^Page mode$','previous':'^Previous$','page':'Page [0-9]+\s*/\s*604','next':'^Next$','jump-page':'^Jump to page$','jump-surah':'^Jump to surah$'}
     rects = {}
     for name, expression in patterns.items():
         found = matching(expression)
@@ -161,7 +179,7 @@ wait_text() {
 }
 wait_page() {
     local page=$1 attempts=${2:-30}
-    wait_text "^(Page|الصفحة) $page / 604$" "$attempts"
+    wait_text "(Page|الصفحة)\\s*$page\\s*/\\s*604" "$attempts"
     assert_alive
 }
 tap_pattern() {
@@ -256,10 +274,14 @@ check_special() {
     assert_alive
 }
 
+checkpoint 'Configured 320dp / 130% and relaunched the exact APK'
 wait_text "^(Qur’an|Qur'an|القرآن)$"
 tap_pattern "^(Qur’an|Qur'an|القرآن)$"
+checkpoint 'Opened the Qur’an tab; selecting Page Mode'
 tap_pattern '^(Page mode|وضع الصفحات)$'
+checkpoint 'Tapped Page Mode; waiting for Hafs page 1'
 wait_page 1
+checkpoint 'Hafs page 1 rendered; checking RTL layout'
 assert_layout rtl
 capture hafs-1
 
@@ -279,6 +301,7 @@ capture hafs-surah-2
 restart_quran
 wait_page 2
 capture hafs-restored
+checkpoint 'Hafs next, swipe, page/surah jumps and restart restore passed'
 
 tap_pattern '^(Settings|الإعدادات)$'
 ensure_tap '^(Warsh|ورش)$'
@@ -286,6 +309,7 @@ wait_text '^(Warsh|ورش)$'
 tap_pattern "^(Qur’an|Qur'an|القرآن)$"
 wait_page 1
 wait_text 'الحمد لله رب العالمين'
+checkpoint 'Warsh page 1 rendered; Hafs-to-Warsh switch passed'
 capture warsh-1
 
 tap_pattern '^(Next|التالي)$'
@@ -312,6 +336,7 @@ assert_alive
 restart_quran
 wait_page 356
 capture warsh-restored
+checkpoint 'Warsh next, swipe, four special ranges and restart restore passed'
 
 tap_pattern '^(Settings|الإعدادات)$'
 ensure_tap '^(English|الإنجليزية)$'
@@ -331,6 +356,7 @@ capture scroll-mode
 tap_pattern '^(Page mode|وضع الصفحات)$'
 wait_page 357
 capture warsh-final
+checkpoint 'English LTR swipe and scrolling/Page Mode switch passed; checking final liveness'
 
 sleep 10
 assert_alive
