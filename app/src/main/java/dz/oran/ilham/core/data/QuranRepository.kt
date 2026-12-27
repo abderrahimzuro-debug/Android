@@ -23,8 +23,7 @@ class QuranRepository(private val assets: AssetReader) {
             ayah.id to ArabicSearch.normalize(text)
         }
         val pages = ayahs.flatMap { ayah ->
-            if (ayah.page.start <= 0 || ayah.page.end < ayah.page.start) emptyList()
-            else (ayah.page.start..ayah.page.end).map { page -> page to ayah }
+            QuranPagination.pages(ayah.page.start, ayah.page.end)?.map { page -> page to ayah } ?: emptyList()
         }.groupBy({ it.first }, { it.second })
         QuranCorpus(ayahs, surahs, normalized, pages).also { cache[riwayah] = it }
     }
