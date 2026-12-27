@@ -1,134 +1,95 @@
-# رسالة بدء المرحلة الثانية — TASK 5 (تُرسل كما هي إلى المبرمج)
+# TASK 5 — Phase 2 Kickoff (message to the programmer)
 
-```text
-من إدارة المشروع إلى المبرمج — بدء المرحلة الثانية
-الفرع: arena/36bb73f5-android | نقطة البداية: fb8a472 | التاريخ: 2026-12-27
+> Corrected English version, 2026-12-27. It replaces an Arabic draft written earlier the same day in violation of the standing decision that programmer-facing task messages are written in English (see `docs/DECISIONS_AND_CHANGES_LOG.md`, correction entry 2026-12-27).
 
-المرحلة 1 أُغلقت تطويراً وإثباتاً: البناء وفحص الإقلاع على محاكي Android 17
-أخضران على نفس الـSHA (Build run 52032264737، Verify run 52032264725)،
-وإصلاحا الانهيار (التقويم الجدولي + توفير ActivityResultRegistryOwner)
-مثبتان بالأدلة. تبدأ الآن المرحلة الثانية بالمهمة الأولى أدناه.
+---
 
-════════════════════════════════════════════════════════════
-أولاً: كل الروابط والملفات التي تحتاجها (مرجعك الوحيد — لا تخترع روابط)
-════════════════════════════════════════════════════════════
-1) المستودع: https://github.com/abderrahimzuro-debug/Android
-2) فرعك ونقطة بدايتك: arena/36bb73f5-android عند fb8a472
-   (اعمل على هذا الفرع نفسه؛ لا فرع جديد ولا main)
-3) حالة التطوير الحالية (أين نحن من المراحل):
-   https://github.com/abderrahimzuro-debug/Android/blob/arena/96c1abad-android/DEVELOPMENT_STATUS.md
-4) سجل القرارات والتغيرات الملزم للطرفين:
-   https://github.com/abderrahimzuro-debug/Android/blob/arena/96c1abad-android/docs/DECISIONS_AND_CHANGES_LOG.md
-5) مصادر البيانات وتراخيصها (على فرعك في الجذر):
+From: Project management (consultant) — To: The programmer — Start of Phase 2
+Branch: `arena/36bb73f5-android` | Starting point: `fb8a472` | Date: 2026-12-27
+
+Phase 1 is closed in development and proof: the build and the Android 17 emulator launch verification are both green on the same SHA (Build run 52032264737, Verify run 52032264725), and both startup-crash fixes (tabular Hijri calendar + providing `LocalActivityResultRegistryOwner`) are evidenced. Phase 2 now starts with the task defined below.
+
+## 1) Everything you need — links and files (your single source of truth; do not invent links)
+
+1. Repository: https://github.com/abderrahimzuro-debug/Android
+2. Your branch and starting point: `arena/36bb73f5-android` at `fb8a472`
+   (work on this same branch; no new branch, no `main`)
+3. Current development status (where we are across phases):
+   https://github.com/abderrahimzuro-debug/Android/blob/main/DEVELOPMENT_STATUS.md
+4. Binding decisions & changes log:
+   https://github.com/abderrahimzuro-debug/Android/blob/main/docs/DECISIONS_AND_CHANGES_LOG.md
+5. Data sources and licenses (at your branch root):
    https://github.com/abderrahimzuro-debug/Android/blob/arena/36bb73f5-android/DATA_SOURCES.md
-6) تكليفات سابقة للسياق (على فرع الإدارة):
-   - TASK 1: https://github.com/abderrahimzuro-debug/Android/blob/arena/96c1abad-android/docs/PROGRAMMER_TASK_01.md
-   - ADDENDUM 02: https://github.com/abderrahimzuro-debug/Android/blob/arena/96c1abad-android/docs/PROGRAMMER_ADDENDUM_02.md
-   - مواصفات بوت التحدي: https://github.com/abderrahimzuro-debug/Android/blob/arena/96c1abad-android/docs/CHALLENGE_BOT_SPEC.md
-7) الكود المرجعي على فرعك (اقرأ قبل أن تلمس):
-   - MainActivity (المزوّدات الحالية + ملتقط الانهيار debug):
-     app/src/main/java/dz/oran/ilham/MainActivity.kt
-   - التقويم الجدولي: .../feature/home/TabularIslamicCalendar.kt
-   - حقل البحث والمشغّلات: .../core/ui/Components.kt (SearchField)
-     و.../feature/settings/SettingsScreen.kt
-   - فحصا CI: .github/workflows/build-android.yml
-             .github/workflows/verify-launch.yml
-             tools/verify-launch.sh و tools/TabularCalendarChecks.kt
-8) الأصول (للقراءة فقط — صفر تعديل):
-   app/src/main/assets/ ويشمل search/home_index_ar.json و
-   challenges/rules_ar.json وبيانات القرآن والحديث والأذكار والخطوط والأذان.
-9) أدلة إغلاق المرحلة 1 (Runs):
-   Build:  https://github.com/abderrahimzuro-debug/Android/actions/runs/52032264737
-   Verify: https://github.com/abderrahimzuro-debug/Android/actions/runs/52032264725
+6. Previous task briefs (context):
+   - TASK 1: https://github.com/abderrahimzuro-debug/Android/blob/main/docs/PROGRAMMER_TASK_01.md
+   - Addendum 02: https://github.com/abderrahimzuro-debug/Android/blob/main/docs/PROGRAMMER_ADDENDUM_02.md
+   - Challenge bot spec: https://github.com/abderrahimzuro-debug/Android/blob/main/docs/CHALLENGE_BOT_SPEC.md
+7. Reference code on your branch (read before you touch anything):
+   - MainActivity (current providers + debug-only crash capture):
+     `app/src/main/java/dz/oran/ilham/MainActivity.kt`
+   - Tabular calendar: `app/src/main/java/dz/oran/ilham/feature/home/TabularIslamicCalendar.kt`
+   - Search field & launchers: `app/src/main/java/dz/oran/ilham/core/ui/Components.kt` (SearchField) and `app/src/main/java/dz/oran/ilham/feature/settings/SettingsScreen.kt`
+   - CI gates: `.github/workflows/build-android.yml`, `.github/workflows/verify-launch.yml`, `tools/verify-launch.sh`, `tools/TabularCalendarChecks.kt`
+8. Assets (read-only — zero changes):
+   `app/src/main/assets/` — including `search/home_index_ar.json`, `challenges/rules_ar.json`, Qur'an/Hadith/Adhkar data, fonts, and the adhan audio.
+9. Phase 1 closure evidence (runs):
+   - Build: https://github.com/abderrahimzuro-debug/Android/actions/runs/52032264737
+   - Verify: https://github.com/abderrahimzuro-debug/Android/actions/runs/52032264725
 
-════════════════════════════════════════════════════════════
-ثانياً: المكدس المجمّد والقيود الثابتة (مخالفتها رفض فوري)
-════════════════════════════════════════════════════════════
-- Gradle 8.9، AGP 8.7.3، Kotlin/Compose 2.0.21، BOM 2024.12.01، Java 17
-- compileSdk=35، targetSdk=35، minSdk=29 — لا تغيير في أيٍّ منها
-- لا dependencies جديدة إطلاقاً في هذه المهمة
-- صفر diff في assets/ مقابل المرجع 0b64d47 (بوابة CI تتحقق)
-- سجلّات ورش الأربع الخاصة (ids 536, 2434, 2824, 2830) تُعالَج في الكود
-  فقط؛ ممنوع تعديل warsh.json أو أي أصل
-- الحفاظ على: التقويم الجدولي، توفير Owner في MainActivity، كل حراس
-  API 31+/33+، وفحصي CI كما هما (انظر حظر إضعاف الفحص أدناه)
-- لا صوت تلاوة في هذه المهمة إطلاقاً (لا تنزيل ولا تشغيل ولا بث)
-- APK الناتج يبقى أقل من 250MB
+## 2) Frozen stack and standing constraints (violating any = immediate rejection)
 
-════════════════════════════════════════════════════════════
-ثالثاً: قواعد التوثيق الإلزامية الجديدة (شرط قبول أي عمل)
-════════════════════════════════════════════════════════════
-لاحظت الإدارة انحرافاً وتسرب معلومات في المرحلة السابقة؛ لذلك من الآن:
-1) أنشئ docs/PROGRAMMER_LOG.md على فرعك وحدّثه مع كل دفعة عمل:
-   ماذا تغيّر، لماذا، روابط الـRuns المرتبطة.
-2) رسائل commit واضحة تبدأ بـ[TASK5] ثم وصف مختصر ودقيق.
-3) ممنوع التغيير الصامت وممنوع تبديل المهمة: اعمل على TASK 5 كما هي.
-   أي معلومة ناقصة أو انحراف تراه ضرورياً: توقّف، اكتب السؤال أو
-   الانحراف المقترح في الـPROGRAMMER_LOG، وانتظر رد الإدارة.
-   الارتجال في النطاق مرفوض وسيعاد العمل.
-4) أي رابط أو مصدر جديد تقترحه يُوثَّق عندك في الـLOG مع ترخيصه
-   قبل أي استخدام، ولا يدخل الكود إلا بعد اعتماد الإدارة.
-5) عند إغلاق المهمة اكتب في الـLOG ملخص إغلاق: commits + Runs +
-   حجم APK + ما اختُبر فعلاً (محاكٍ/جهاز/يدوي) وما لم يُختبر.
-   لا تكتب «نجح» دون دليل قابل للتحقق.
+- Gradle 8.9, AGP 8.7.3, Kotlin/Compose 2.0.21, BOM 2024.12.01, Java 17
+- compileSdk 35, targetSdk 35, minSdk 29 — no changes to any of them
+- No new dependencies in this task, at all
+- Zero diff in `assets/` versus the reference commit `0b64d47` (CI enforces it)
+- The four special Warsh records (ids 536, 2434, 2824, 2830) are handled in code only; never edit `warsh.json` or any asset
+- Preserve: the tabular calendar, the Owner provider in MainActivity, all API 31+/33+ guards, and both CI gates as they are (see prohibition on weakening checks below)
+- No Qur'an recitation audio in this task (no download, no playback, no streaming)
+- Resulting APK stays below 250 MB
 
-════════════════════════════════════════════════════════════
-رابعاً: TASK 5 — نطاق المهمة (بدء المرحلة الثانية)
-════════════════════════════════════════════════════════════
-لماذا هذه الخطوة أولاً: التلاوة الصوتية (أول بنود المرحلة 2 نظرياً)
-شرطها المسبق المتفق عليه منذ البداية اعتمادُ مصدر mp3 موثّق، وهو
-غير موجود بعد. لذلك تبدأ المرحلة الثانية بـPage Mode المعتمد على
-البيانات المضمنة الموثقة أصلاً، وتُحضَّر أرضية الصوت كخطوة تحضيرية
-مقيدة أدناه، على أن تكون مهمة صوت مستقلة لاحقاً بعد الاعتماد.
+## 3) Mandatory documentation rules (new, condition for accepting any work)
 
-أ) وضع صفحات المصحف (Page Mode) لقارئ القرآن — المطلوب:
-1) عرض المصحف صفحةً صفحة (604 صفحة) اعتماداً على حقول الصفحات
-   الموجودة أصلاً في بيانات حفص وورش المضيّفة، للروايتين معاً.
-2) التنقل: السابق/التالي + تمرير، والقفز إلى صفحة أو سورة،
-   وحفظ آخر موضع قراءة واستعادته عند إعادة الفتح.
-3) السجلات الأربع الخاصة في ورش تُعرَض في مواضعها بأمان
-   (page نصي وأسطر منعكسة) دون انهيار ودون تعديل الملف.
-4) وضع القراءة الحالي (المُمرَّر) يبقى كما هو دون كسر؛ Page Mode
-   خيار إضافة داخل قارئ القرآن، وقابل للتبديل بين الوضعين.
-5) RTL/LTR حسب لغة التطبيق، dp/sp فقط، سليم عند 320dp وعند خط
-   نظام 130% بلا قص ولا تداخل، ويعمل دون أي اتصال بالإنترنت.
-6) لا أصول جديدة، لا dependencies جديدة، لا تغيير نسخ.
+Management observed scope drift and information leakage during Phase 1, so from now on:
+1. Create `docs/PROGRAMMER_LOG.md` on your branch and update it with every batch of work: what changed, why, and the related run links.
+2. Clear commit messages starting with `[TASK5]` followed by a short, accurate description.
+3. No silent changes and no task switching: work on TASK 5 exactly as briefed. If any information is missing or you believe a deviation is necessary: STOP, write the question or proposed deviation in `PROGRAMMER_LOG.md`, and wait for management's reply. Improvising scope is rejected and will be reworked.
+4. Any new link or source you propose must be documented in your log with its license before any use, and must not enter the code before management approves it.
+5. At task closure, write a closing summary in the log: commits + runs + APK size + what was actually tested (emulator/device/manual) and what was not. Never write "passed" without verifiable evidence.
 
-ب) خطوة تحضيرية للصوت — مقيدة ومكتوبة فقط:
-7) في PROGRAMMER_LOG فقط (لا كود صوت): اقترح مصدر تلاوة آيات
-   واحداً على الأكثر، موثقاً بروابطه الرسمية وترخيصه المكتوب
-   وطريقة التحقق المقترحة (حجم/بصمة) وخطة التنزيل الصريح الكامل
-   قبل التشغيل وفق قاعدة المشروع. لن يُنفَّذ أي صوت قبل اعتماد
-   الإدارة والمستخدم لهذا الاقتراح في مهمة لاحقة.
+## 4) TASK 5 scope (Phase 2, first task)
 
-ج) فحص الإقلاع يمتد — دون إضعاف:
-8) وسّع خطوات Verify بإضافة فاضحة: فتح قارئ القرآن في Page Mode
-   على المحاكي (حفص ثم ورش) والتنقل بين صفحتين على الأقل دون
-   crash، على أن يبقى فحص الشاشة الرئيسية كما هو حرفياً.
-   ممنوع تخفيف أي شرط قائم أو حذف أي خطوة.
+Why this first: Qur'an recitation audio (the nominal first Phase 2 item) has a standing precondition agreed from the start — an approved, documented mp3 source — which does not exist yet. Phase 2 therefore starts with Page Mode, which relies solely on the already-documented bundled data. Audio groundwork is a strictly limited written step below; audio itself will be a separate later task after source approval.
 
-════════════════════════════════════════════════════════════
-خامساً: محظورات صريحة وسيعيد الإدارة العمل المخالف
-════════════════════════════════════════════════════════════
-- أي تغيير على assets/ أو ملفات البناء أو النسخ أو minSdk/target
-- أي dependency جديدة، أو أي كود صوت (تنزيل/تشغيل/بث) في هذه المهمة
-- إضعاف أو حذف أي جزء من فحصي CI الحاليين
-- حذف أو تعطيل أي ميزة من ميزات المرحلة 1 (بحث/ميكروفون/صلاة/قبلة...)
-- تعديل التقويم الجدولي أو مزوّد Owner أو حراس API الحالية
-- أي تغيير خارج نطاق TASK 5 أعلاه دون توثيق مسبق وموافقة مكتوبة
+### A) Qur'an Page Mode in the reader — required
+1. Page-by-page Qur'an display (604 pages) driven by the page fields already present in the bundled Hafs and Warsh data, for both narrations.
+2. Navigation: previous/next + swipe, jump to page or surah, and persistence of the last reading position with restore on reopen.
+3. The four special Warsh records must render safely in place (text page value, reversed lines) — no crash, no asset edits.
+4. The current scrolling reading mode stays intact and unbroken; Page Mode is an added option inside the Qur'an reader, switchable between the two modes.
+5. RTL/LTR following the app language, dp/sp only, correct at 320dp and at 130% system font with no clipping or overlap, fully offline.
+6. No new assets, no new dependencies, no version changes.
 
-════════════════════════════════════════════════════════════
-سادساً: بوابة القبول (كلها إلزامية على نفس الـSHA)
-════════════════════════════════════════════════════════════
-1) Build Android أخضر (شامل تحقق صفر أصول + طباعة حجم APK < 250MB).
-2) Verify Android launch أخضر: الرئيسية + Page Mode حفص/ورش،
-   بلا أي crash في logcat، وبقاء حياً بعد التنقل.
-3) أرتيفاكت app-debug.apk مرفوع من ذلك الـSHA بالضبط.
-4) ملخص إغلاق كامل في PROGRAMMER_LOG بالروابط والأرقام أعلاه.
-5) إن تعذر أي شرط: توقف وسجّل السبب والدليل في اللوق واطلب
-   التوجيه — لا ترتجل حلاً بديلاً من عندك.
+### B) Audio groundwork — written only, strictly limited
+7. In `PROGRAMMER_LOG.md` only (no audio code): propose at most ONE ayah-audio source, documented with its official links, written license, proposed verification method (size/hash), and a plan for explicit full download with verification before any playback, per the project rule. No audio will be implemented before management and the user approve that proposal in a later task.
 
-ابدأ الآن: اقرأ الروابط في «أولاً» وسجّل في PROGRAMMER_LOG أول
-مداخلة «قرأت كذا وفهمت كذا وأسأل عن كذا» قبل أول commit كود.
-بالتوفيق — إدارة المشروع (المستشار)، 2026-12-27
-```
+### C) Launch verification extended — without weakening
+8. Extend the Verify steps with an added check: open the Qur'an reader in Page Mode on the emulator (Hafs, then Warsh), navigate at least two pages, crash-free — while the existing home-screen check remains exactly as is. Weakening or removing any existing condition is forbidden.
+
+## 5) Explicit prohibitions (non-compliant work will be sent back)
+
+- Any change to `assets/`, build files, versions, or minSdk/target
+- Any new dependency, or any audio code (download/playback/streaming) in this task
+- Weakening or removing any part of the existing CI gates
+- Removing or disabling any Phase 1 feature (search/mic, prayer, qibla, etc.)
+- Modifying the tabular calendar, the Owner provider, or existing API guards
+- Any change outside the TASK 5 scope above without prior written documentation and approval
+
+## 6) Acceptance gate (all mandatory, same SHA)
+
+1. Build Android green (including the zero-assets check and the printed APK size < 250 MB).
+2. Verify Android launch green: home screen + Page Mode (Hafs and Warsh), no crash in logcat, still alive after navigation.
+3. `app-debug.apk` artifact uploaded from exactly that SHA.
+4. Complete closing summary in `PROGRAMMER_LOG.md` with the links and numbers above.
+5. If any condition cannot be met: STOP, record the cause and evidence in the log, and ask for direction — do not improvise an alternative.
+
+Start now: read everything in section 1 and record your first `PROGRAMMER_LOG.md` entry — "I read X, I understood Y, I ask about Z" — before your first code commit.
+Good luck — Project management (consultant), 2026-12-27
