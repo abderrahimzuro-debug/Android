@@ -397,4 +397,6 @@ sleep 10
 assert_alive
 adb_cmd logcat -d -v threadtime > "$evidence/page-logcat.txt" 2>&1 || true
 if crash_detected; then printf 'Application crash detected during Qur’an Page Mode verification.\n' >&2; exit 1; fi
-printf 'PASS: Hafs then Warsh Page Mode; next and RTL/LTR swipe; page/surah jumps; four Warsh ranges; per-riwayah restore; scrolling switch; 320dp/130%% layout; process alive 10s; no crash.\n' | tee "$evidence/page-result.txt"
+summary='PASS: Hafs then Warsh Page Mode; next and RTL/LTR swipe; page/surah jumps; four Warsh ranges; per-riwayah restore; scrolling switch; 320dp/130% layout; process alive 10s; no crash.'
+printf '%s\n' "$summary" | tee "$evidence/page-result.txt"
+printf '::notice::%s\n' "$summary"
