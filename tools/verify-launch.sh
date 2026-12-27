@@ -17,7 +17,16 @@ home_visible() {
     { grep -Fq 'مواقيت الصلاة' "$evidence/ui.xml" || grep -Fq 'Prayer times' "$evidence/ui.xml"; } &&
     { grep -Fq 'الصلاة القادمة' "$evidence/ui.xml" || grep -Fq 'Next prayer' "$evidence/ui.xml"; }
 }
+annotate() {
+    local title=$1 text=$2
+    if [[ -z "$text" ]]; then return; fi
+    text=${text//'%'/'%25'}
+    text=${text//$'\r'/'%0D'}
+    text=${text//$'\n'/'%0A'}
+    printf '::error::%s: %s\n' "$title" "$text"
+}
 collect() {
+    local status=$?
     adb_cmd logcat -d -v threadtime > "$evidence/logcat.txt" 2>&1 || true
     adb_cmd shell dumpsys activity activities > "$evidence/activities.txt" 2>&1 || true
     adb_cmd exec-out screencap -p > "$evidence/screenshot.png" 2>/dev/null || true
@@ -30,6 +39,20 @@ collect() {
         rm -f "$evidence/last-crash-internal.txt"
     fi
     if [[ -f "$evidence/screenshot.png" && ! -s "$evidence/screenshot.png" ]]; then rm -f "$evidence/screenshot.png"; fi
+    if (( status != 0 )); then
+        for file in install.txt launch.txt ui-dump-command.txt last-crash-external.txt last-crash-internal.txt; do
+            if [[ -s "$evidence/$file" ]]; then annotate "$file" "$(head -n 25 "$evidence/$file")"; fi
+        done
+        if [[ -s "$evidence/logcat.txt" ]]; then
+            annotate 'logcat stack' "$(grep -A 45 -B 3 -E 'FATAL EXCEPTION|IlhamCrash|Process: dz\.oran\.ilham|AndroidRuntime' "$evidence/logcat.txt" | head -n 65 || true)"
+        fi
+        if [[ -s "$evidence/ui.xml" ]]; then
+            annotate 'accessibility text' "$(grep -oE '(text|content-desc)="[^"]+"' "$evidence/ui.xml" | head -n 25 || true)"
+        fi
+        if [[ -s "$evidence/activities.txt" ]]; then
+            annotate 'activity' "$(grep -E 'mResumedActivity|topResumedActivity|mCurrentFocus|dz\.oran\.ilham' "$evidence/activities.txt" | head -n 12 || true)"
+        fi
+    fi
 }
 trap collect EXIT
 
