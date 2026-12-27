@@ -89,7 +89,7 @@ try:
 except (OSError, ET.ParseError):
     sys.exit(1)
 
-letters = str.maketrans({'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ے':'ي','ؤ':'و','ئ':'ي','’':"'",'‘':"'",'ـ':''})
+letters = str.maketrans({'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ٰ':'ا','ى':'ي','ے':'ي','ؤ':'و','ئ':'ي','’':"'",'‘':"'",'ـ':''})
 def normalize(value):
     value = unicodedata.normalize('NFKC', value).translate(letters)
     value = ''.join(char for char in value if unicodedata.category(char) not in ('Mn', 'Cf'))
@@ -342,6 +342,7 @@ ensure_tap '^(Warsh|ورش)$'
 wait_text '^(Warsh|ورش)$'
 tap_nav quran rtl
 wait_page 1
+checkpoint 'Warsh page 1 header rendered; checking Warsh verse text'
 wait_text 'الحمد لله رب العالمين'
 checkpoint 'Warsh page 1 rendered; Hafs-to-Warsh switch passed'
 capture warsh-1
