@@ -1,7 +1,11 @@
 package dz.oran.ilham
 
+import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
+import android.os.Process
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -57,12 +61,17 @@ import dz.oran.ilham.feature.quran.QuranScreen
 import dz.oran.ilham.feature.quran.QuranViewModel
 import dz.oran.ilham.feature.settings.SettingsScreen
 import dz.oran.ilham.feature.settings.SettingsViewModel
+import java.io.File
+import java.io.PrintWriter
+import java.io.StringWriter
 import java.util.Locale
+import kotlin.system.exitProcess
 import kotlinx.coroutines.flow.collectLatest
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        installDebugCrashCapture()
         val graph = AppGraph.get(this)
         setContent {
             IlhamTheme {
@@ -83,6 +92,36 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private fun installDebugCrashCapture() {
+        if ((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0 && !crashCaptureInstalled) {
+            crashCaptureInstalled = true
+            val context = applicationContext
+            val previous = Thread.getDefaultUncaughtExceptionHandler()
+            Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+                try {
+                    val trace = StringWriter().also { writer -> PrintWriter(writer).use { error.printStackTrace(it) } }.toString()
+                    val report = "timestamp=${System.currentTimeMillis()}\nmodel=${Build.MODEL}\nsdk=${Build.VERSION.SDK_INT}\n$trace"
+                    Log.e("IlhamCrash", report, error)
+                    val directory = context.getExternalFilesDir(null) ?: context.filesDir
+                    directory.mkdirs()
+                    File(directory, "last-crash.txt").writeText(report, Charsets.UTF_8)
+                } catch (captureError: Throwable) {
+                    Log.e("IlhamCrash", "Could not write last-crash.txt", captureError)
+                } finally {
+                    if (previous != null) previous.uncaughtException(thread, error)
+                    else {
+                        Process.killProcess(Process.myPid())
+                        exitProcess(1)
+                    }
+                }
+            }
+        }
+    }
+
+    private companion object {
+        @Volatile private var crashCaptureInstalled = false
     }
 }
 

@@ -20,16 +20,20 @@ class FontRepository(private val context: Context) {
     private var cache: AppFonts? = null
 
     suspend fun load(): AppFonts = mutex.withLock {
-        cache ?: withContext(Dispatchers.IO) {
-            fun font(path: String): FontFamily? = runCatching {
-                FontFamily(Typeface.createFromAsset(context.assets, path))
-            }.getOrNull()
-            AppFonts(
-                amiri = font("fonts/Amiri-Regular.ttf") ?: FontFamily.Default,
-                amiriBold = font("fonts/Amiri-Bold.ttf") ?: FontFamily.Default,
-                hafs = font("fonts/hafssmart.ttf"),
-                warsh = font("fonts/warsh.ttf"),
-            )
+        cache ?: runCatching {
+            withContext(Dispatchers.IO) {
+                fun font(path: String): FontFamily? = runCatching {
+                    FontFamily(Typeface.createFromAsset(context.assets, path))
+                }.getOrNull()
+                AppFonts(
+                    amiri = font("fonts/Amiri-Regular.ttf") ?: FontFamily.Default,
+                    amiriBold = font("fonts/Amiri-Bold.ttf") ?: FontFamily.Default,
+                    hafs = font("fonts/hafssmart.ttf"),
+                    warsh = font("fonts/warsh.ttf"),
+                )
+            }
+        }.getOrElse {
+            AppFonts(amiri=FontFamily.Default, amiriBold=FontFamily.Default, hafs=null, warsh=null)
         }.also { cache = it }
     }
 }
