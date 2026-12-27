@@ -11,7 +11,7 @@ mkdir -p "$evidence"
 report_failure() {
     local status=$?
     if (( status == 0 )); then return; fi
-    for file in sdk-packages.txt sdk-licenses.txt sdk-install.txt avd-devices.txt avd-create.txt emulator.log; do
+    for file in sdk-packages.txt sdk-licenses.txt sdk-install.txt avd-devices.txt avd-create.txt avd-list.txt emulator.log; do
         if [[ -s "$evidence/$file" ]]; then
             local summary
             summary=$(tail -n 12 "$evidence/$file")
@@ -52,15 +52,30 @@ printf 'Android 17 system image: %s\n' "$image" | tee "$evidence/emulator-image.
 printf 'y\n%.0s' {1..100} | "$sdkmanager" --licenses > "$evidence/sdk-licenses.txt" 2>&1
 "$sdkmanager" "$image" > "$evidence/sdk-install.txt" 2>&1
 
-"$avdmanager" list device -c > "$evidence/avd-devices.txt" 2>&1
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+"$avdmanager" list device > "$evidence/avd-devices.txt" 2>&1
 profile=''
 for candidate in pixel_11_pro_xl pixel_10_pro_xl pixel_9_pro_xl pixel_8_pro pixel; do
-    if grep -Fxq "$candidate" "$evidence/avd-devices.txt"; then profile=$candidate; break; fi
+    if grep -Eq "id: [0-9]+ or \"$candidate\"" "$evidence/avd-devices.txt"; then profile=$candidate; break; fi
 done
-avd_args=(create avd --name ilham-android17 --package "$image" --force)
+if [[ -z "$profile" ]]; then
+    profile=$(sed -nE 's/.*id: [0-9]+ or "([^"]+)".*/\1/p' "$evidence/avd-devices.txt" | grep -E '^pixel' | head -n1 || true)
+fi
+avd_path="$ANDROID_AVD_HOME/ilham-android17.avd"
+avd_args=(create avd --name ilham-android17 --package "$image" --path "$avd_path" --force)
 if [[ -n "$profile" ]]; then avd_args+=(--device "$profile"); fi
 printf 'AVD profile: %s\n' "${profile:-default}" | tee "$evidence/emulator-profile.txt"
 printf 'no\n' | "$avdmanager" "${avd_args[@]}" > "$evidence/avd-create.txt" 2>&1
+if [[ ! -f "$ANDROID_AVD_HOME/ilham-android17.ini" && -f "$avd_path/config.ini" ]]; then
+    printf 'path=%s\npath.rel=avd/ilham-android17.avd\ntarget=android-37\n' "$avd_path" > "$ANDROID_AVD_HOME/ilham-android17.ini"
+fi
+"$avdmanager" list avd > "$evidence/avd-list.txt" 2>&1
+if [[ ! -f "$ANDROID_AVD_HOME/ilham-android17.ini" || ! -f "$avd_path/config.ini" ]]; then
+    printf '::error::AVD creation did not produce an ini/config for ilham-android17.\n'
+    cat "$evidence/avd-create.txt" "$evidence/avd-list.txt" >&2
+    exit 1
+fi
 
 accel=off
 if [[ -e /dev/kvm ]]; then
