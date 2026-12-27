@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.os.Process
 import android.util.Log
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -86,7 +87,12 @@ class MainActivity : ComponentActivity() {
                     Configuration(baseConfiguration).apply { setLocale(Locale(language)) }
                 }
                 val localizedContext = remember(language, baseContext, configuration) { baseContext.createConfigurationContext(configuration) }
-                CompositionLocalProvider(LocalContext provides localizedContext, LocalConfiguration provides configuration, LocalLayoutDirection provides if (language == "en") LayoutDirection.Ltr else LayoutDirection.Rtl) {
+                CompositionLocalProvider(
+                    LocalActivityResultRegistryOwner provides this,
+                    LocalContext provides localizedContext,
+                    LocalConfiguration provides configuration,
+                    LocalLayoutDirection provides if (language == "en") LayoutDirection.Ltr else LayoutDirection.Rtl,
+                ) {
                     val loaded = fonts
                     if (loaded == null) LoadingState() else IlhamApp(graph, loaded)
                 }
